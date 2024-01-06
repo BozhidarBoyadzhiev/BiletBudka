@@ -1,0 +1,5 @@
+C:\Users\bojko.DESKTOP-IFL6KMK\Documents\2324-technologies-11-transport-assignment-BozhidarBoyadzhiev\TransportProject\TransportProject.DAL\obj\Debug\net6.0\TransportProject.DAL.csproj.AssemblyReference.cache
+C:\Users\bojko.DESKTOP-IFL6KMK\Documents\2324-technologies-11-transport-assignment-BozhidarBoyadzhiev\TransportProject\TransportProject.DAL\obj\Debug\net6.0\TransportProject.DAL.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\bojko.DESKTOP-IFL6KMK\Documents\2324-technologies-11-transport-assignment-BozhidarBoyadzhiev\TransportProject\TransportProject.DAL\obj\Debug\net6.0\TransportProject.DAL.AssemblyInfoInputs.cache
+C:\Users\bojko.DESKTOP-IFL6KMK\Documents\2324-technologies-11-transport-assignment-BozhidarBoyadzhiev\TransportProject\TransportProject.DAL\obj\Debug\net6.0\TransportProject.DAL.AssemblyInfo.cs
+C:\Users\bojko.DESKTOP-IFL6KMK\Documents\2324-technologies-11-transport-assignment-BozhidarBoyadzhiev\TransportProject\TransportProject.DAL\obj\Debug\net6.0\TransportProject.DAL.csproj.CoreCompileInputs.cache
