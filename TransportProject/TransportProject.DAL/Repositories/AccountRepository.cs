@@ -133,7 +133,6 @@ namespace TransportProject.DAL.Repositories
 
             connection.Close();
         }
-
         static void Main(string[] args)
         {
 

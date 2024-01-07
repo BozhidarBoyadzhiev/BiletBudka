@@ -43,12 +43,23 @@ namespace TransportProject.BLL.Services
             repositoryInstance.DeleteAccount(username);
         }
 
-        public static bool VerifyPassword(string inputPassword, string hashedPassword)
+        public static bool VerifyPassword(string username, string inputPassword)
         {
+            List<Account> accounts = repositoryInstance.GetAccountByName(username);
+
             string inputPasswordHash = repositoryInstance.ConvertToMD5(inputPassword);
 
-            return string.Equals(inputPasswordHash, hashedPassword, StringComparison.OrdinalIgnoreCase);
+            foreach (Account account in accounts)
+            {
+                if (account.UserName == username)
+                    return string.Equals(inputPasswordHash, account.Password, StringComparison.OrdinalIgnoreCase);
+            }
+
+            return false;
         }
+
+
+
         static void Main(string[] args)
         {
 

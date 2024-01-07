@@ -3,11 +3,19 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
-using TransportProject.BLL.Services;
+using TransportProject.PL.Controllers;
 
 namespace TransportProject.PL.Run
 {
     public class Source
     {
+        static void Main(string[] args)
+        {
+            AccountController controllerInstance = AccountController.GetInstance();
+
+            //instance.CreateAccount("Ivan", "123");
+
+            controllerInstance.ShowLoginMenu();
+        }
     }
 }
