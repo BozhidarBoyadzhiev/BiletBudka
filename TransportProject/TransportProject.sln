@@ -7,7 +7,7 @@ Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "TransportProject.DAL", "Tra
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "TransportProject.BLL", "TransportProject.BLL\TransportProject.BLL.csproj", "{7BBB1CF5-38C8-4E00-A896-9344C735B700}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TransportProject.PL", "TransportProject.PL\TransportProject.PL.csproj", "{88181650-DDD1-4676-AE3C-7BF023F9FF72}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "TransportProject.PL", "TransportProject.PL\TransportProject.PL.csproj", "{88181650-DDD1-4676-AE3C-7BF023F9FF72}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution

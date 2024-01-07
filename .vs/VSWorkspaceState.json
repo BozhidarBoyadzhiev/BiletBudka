@@ -1,6 +1,14 @@
 {
   "ExpandedNodes": [
-    ""
+    "",
+    "\\TransportProject",
+    "\\TransportProject\\TransportProject.BLL",
+    "\\TransportProject\\TransportProject.BLL\\Services",
+    "\\TransportProject\\TransportProject.DAL",
+    "\\TransportProject\\TransportProject.DAL\\Data",
+    "\\TransportProject\\TransportProject.DAL\\Models",
+    "\\TransportProject\\TransportProject.DAL\\Repositories"
   ],
+  "SelectedNode": "\\TransportProject\\TransportProject.sln",
   "PreviewInSolutionExplorer": false
 }
