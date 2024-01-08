@@ -43,6 +43,34 @@ namespace TransportProject.BLL.Services
             repositoryInstance.DeleteAccount(username);
         }
 
+        public static bool IsEmpty(string? username, string? password)
+        {
+            return string.IsNullOrWhiteSpace(username) || string.IsNullOrWhiteSpace(password);
+        }
+
+        public static bool CheckUnderThreeSymbols(string username, string password)
+        {
+            return username.Length > 3 && password.Length > 3;
+        }
+
+
+        public static bool IsDeleted(string username)
+        {
+            bool isDeleted = false;
+            List<Account> accounts = repositoryInstance.GetAccountByName(username);
+
+            foreach (Account account in accounts)
+            {
+                if (account.UserName == username)
+                {
+                    isDeleted = account.Deleted == true;
+                    break;
+                }
+            }
+
+            return isDeleted;
+        }
+
         public static bool VerifyPassword(string username, string inputPassword)
         {
             List<Account> accounts = repositoryInstance.GetAccountByName(username);

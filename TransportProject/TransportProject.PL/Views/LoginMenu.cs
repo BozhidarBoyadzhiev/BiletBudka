@@ -9,6 +9,8 @@ namespace TransportProject.PL.Views
 {
     public class LogInMenu
     {
+        public static string userLogged { get; set; }
+
         public static void GetLogInMenu(string error = "")
         {
             AccountController controllerInstance = AccountController.GetInstance();
@@ -29,10 +31,17 @@ namespace TransportProject.PL.Views
             if (password == null)
                 return; // If Escaped, return to the main menu
 
-            if (!controllerInstance.VerifyPassword(username, password))
+            if (controllerInstance.IsEmpty(username, password) == true)
+                controllerInstance.Error("Username/password input is required", "login");
+            else if (!controllerInstance.VerifyPassword(username, password))
                 controllerInstance.Error("Wrong credentials!", "login");
+            else if (controllerInstance.IsDeleted(username) == true)
+                controllerInstance.Error("This account has been deleted.", "login");
             else
+            {
+                userLogged = username;
                 controllerInstance.ShowMainMenu(isLoggedIn: true);
+            }
         }
     }
 }

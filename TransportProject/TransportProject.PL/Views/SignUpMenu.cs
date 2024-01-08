@@ -22,7 +22,7 @@ namespace TransportProject.PL.Views
             string username = controllerInstance.GetUserInput("Please enter your username: ");
 
             if (username == null)
-                return; // If Escaped, return to the main menu
+                return;
 
             if (controllerInstance.UniqueUsername(username))
                 controllerInstance.Error("This username is already taken", "signup");
@@ -31,6 +31,11 @@ namespace TransportProject.PL.Views
 
             if (password == null)
                 return;
+
+            if (controllerInstance.IsEmpty(username, password) == true)
+                controllerInstance.Error("Username/password input is required", "signup");
+            else if (!controllerInstance.CheckUnderThreeSymbols(username, password))
+                controllerInstance.Error("Username/password input has to be more than 3 symbols", "signup");
 
             controllerInstance.SignUp(username, password);
             LogInMenu.GetLogInMenu();

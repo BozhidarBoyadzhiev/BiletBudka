@@ -40,6 +40,7 @@ namespace TransportProject.DAL.Repositories
             account.UserName = reader.GetString(1);
             account.Password = reader.GetString(2);
             account.UserLevel = reader.GetString(3);
+            account.Deleted = reader.GetBoolean(4);
 
             return account;
         }

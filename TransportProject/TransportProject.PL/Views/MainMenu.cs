@@ -13,6 +13,8 @@ namespace TransportProject.PL.Views
         {
             Console.Clear();
 
+            if (isLoggedIn) title = "Welcome " + LogInMenu.userLogged + " to BiletBudka";
+
             int titleLength = title.Length;
             int totalLength = 121; // Total length of the menu box
 
@@ -34,7 +36,7 @@ namespace TransportProject.PL.Views
 
             AccountController controllerInstance = AccountController.GetInstance();
 
-            if (title == "BiletBudka")
+            if (title == "BiletBudka" || title == "Wecome " + LogInMenu.userLogged + " to BiletBudka")
             {
                 ConsoleKeyInfo keyInfo = Console.ReadKey(true);
 
@@ -45,7 +47,11 @@ namespace TransportProject.PL.Views
                         else controllerInstance.ShowSignUpMenu();
                         break;
                     case '2':
-                        if (isLoggedIn) controllerInstance.DeleteAccount();
+                        if (isLoggedIn)
+                        {
+                            controllerInstance.DeleteAccount(LogInMenu.userLogged);
+                            ShowMainMenu(isLoggedIn: false);
+                        }
                         else controllerInstance.ShowLoginMenu();
                         break;
                     case '3':
@@ -56,7 +62,8 @@ namespace TransportProject.PL.Views
                         else break;
                         break;
                     default:
-                        Console.WriteLine("\nInvalid option. Please try again.");
+                        if (isLoggedIn) ShowMainMenu(isLoggedIn: true);
+                        else ShowMainMenu(isLoggedIn: false);
                         break;
                 }
             }

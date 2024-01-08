@@ -85,6 +85,21 @@ namespace TransportProject.PL.Controllers
             return AccountService.VerifyPassword(username, password);
         }
 
+        public bool IsDeleted(string username)
+        {
+            return AccountService.IsDeleted(username);
+        }
+
+        public bool IsEmpty(string username, string password)
+        {
+            return AccountService.IsEmpty(username, password);
+        }
+
+        public bool CheckUnderThreeSymbols(string username, string password)
+        {
+            return AccountService.CheckUnderThreeSymbols(username, password);
+        }
+
         public List<Account> GetAccount(string username)
         {
             return serviceInstance.GetAccount(username);
