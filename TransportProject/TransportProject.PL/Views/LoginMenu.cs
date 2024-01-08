@@ -9,26 +9,30 @@ namespace TransportProject.PL.Views
 {
     public class LogInMenu
     {
-        public static void GetLogInMenu()
+        public static void GetLogInMenu(string error = "")
         {
-
-
             AccountController controllerInstance = AccountController.GetInstance();
-
             Console.Clear();
-            controllerInstance.ShowMenu();
+            controllerInstance.ShowMainMenu("BiletBudka - Log In");
 
-            string username;
-            string password;
+            Console.ForegroundColor = ConsoleColor.Red;
+            Console.WriteLine(error);
+            Console.ForegroundColor = ConsoleColor.White;
 
-            Console.WriteLine("LogIn Form:");
-            Console.Write("Please enter your username: ");
-            username = Console.ReadLine();
+            string username = controllerInstance.GetUserInput("Please enter your username: ");
 
-            Console.Write("Please enter your password: ");
-            password = Console.ReadLine();
+            if (username == null)
+                return; // If Escaped, return to the main menu
 
-            controllerInstance.Login(username, password);
+            string password = controllerInstance.GetUserInput("Please enter your password: ");
+
+            if (password == null)
+                return; // If Escaped, return to the main menu
+
+            if (!controllerInstance.VerifyPassword(username, password))
+                controllerInstance.Error("Wrong credentials!", "login");
+            else
+                controllerInstance.ShowMainMenu(isLoggedIn: true);
         }
     }
 }

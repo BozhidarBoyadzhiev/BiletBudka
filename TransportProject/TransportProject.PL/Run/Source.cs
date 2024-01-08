@@ -16,7 +16,7 @@ namespace TransportProject.PL.Run
 
             //controllerInstance.ShowSignUpMenu();
             //controllerInstance.ShowLoginMenu();
-            controllerInstance.ShowMainMenu();
+            controllerInstance.ShowMainMenu("BiletBudka");
         }
     }
 }

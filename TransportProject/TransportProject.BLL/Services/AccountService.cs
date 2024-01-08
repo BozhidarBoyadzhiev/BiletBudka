@@ -58,7 +58,18 @@ namespace TransportProject.BLL.Services
             return false;
         }
 
+        public static bool UniqueUsername(string username)
+        {
+            List<Account> accounts = repositoryInstance.GetAccountByName(username);
 
+            foreach (Account account in accounts)
+            {
+                if (account.UserName == username)
+                    return true;
+            }
+
+            return false;
+        }
 
         static void Main(string[] args)
         {

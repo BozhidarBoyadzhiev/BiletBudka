@@ -9,41 +9,56 @@ namespace TransportProject.PL.Views
 {
     public class MainMenu
     {
-        public static void Menu()
+        public static void ShowMainMenu(string title = "BiletBudka", bool isLoggedIn = false)
         {
-            
+            Console.Clear();
+
+            int titleLength = title.Length;
+            int totalLength = 121; // Total length of the menu box
+
+            int spacesBefore = (totalLength - titleLength - 38) / 2; // Calculate spaces before title
+            int spacesAfter = totalLength - titleLength - 38 - spacesBefore; // Calculate spaces after title
+
+            string spaces = new string(' ', spacesBefore);
+
             Console.WriteLine("╔══════════════════════════════════════════════════════════════════════════════════════╗");
-            Console.WriteLine("║                                      BiletBudka                                      ║");
+            Console.WriteLine($"║{spaces} {title} {new string(' ', spacesAfter)} ║");
             Console.WriteLine("╠══════════════════════════════════════════════════════════════════════════════════════╣");
-            Console.WriteLine("║      1. Sign Up           2. Log In              3. Browse             4. Exit       ║");
+            Console.WriteLine("║                              To go back press \"Escape\"                               ║");
+            Console.WriteLine("╠══════════════════════════════════════════════════════════════════════════════════════╣");
+            if (isLoggedIn)
+                Console.WriteLine("║   1. My Tickets        2. Delete my account        3. Browse          4. Log Out     ║");
+            else
+                Console.WriteLine("║      1. Sign Up           2. Log In              3. Browse             4. Exit       ║");
             Console.WriteLine("╚══════════════════════════════════════════════════════════════════════════════════════╝");
 
-        }
-        public static void ShowMainMenu()
-        {
             AccountController controllerInstance = AccountController.GetInstance();
-            Console.Clear();
-            MainMenu.Menu();
 
-            ConsoleKeyInfo keyInfo;
-            keyInfo = Console.ReadKey(intercept: true);
-
-            switch (keyInfo.Key)
+            if (title == "BiletBudka")
             {
-                case ConsoleKey.D1:
-                    controllerInstance.ShowSignUpMenu();
-                    break;
-                case ConsoleKey.D2:
-                    controllerInstance.ShowLoginMenu();
-                    break;
-                case ConsoleKey.D3:
-                    //controllerInstance.BrowseTickets();
-                    break;
-                case ConsoleKey.D4:
-                    break;
-                default:
-                    Console.WriteLine("\nInvalid option. Please try again.");
-                    break;
+                ConsoleKeyInfo keyInfo = Console.ReadKey(true);
+
+                switch (keyInfo.KeyChar)
+                {
+                    case '1':
+                        if (isLoggedIn) Console.WriteLine("Logged"); //controllerInstance.Profile();
+                        else controllerInstance.ShowSignUpMenu();
+                        break;
+                    case '2':
+                        if (isLoggedIn) controllerInstance.DeleteAccount();
+                        else controllerInstance.ShowLoginMenu();
+                        break;
+                    case '3':
+                        // controllerInstance.BrowseTickets();
+                        break;
+                    case '4':
+                        if (isLoggedIn) ShowMainMenu(isLoggedIn: false);
+                        else break;
+                        break;
+                    default:
+                        Console.WriteLine("\nInvalid option. Please try again.");
+                        break;
+                }
             }
         }
     }

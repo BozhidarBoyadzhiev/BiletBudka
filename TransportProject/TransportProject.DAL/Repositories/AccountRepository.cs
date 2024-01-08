@@ -46,7 +46,7 @@ namespace TransportProject.DAL.Repositories
 
         public List<Account> GetAccountByName(string username)
         {
-            List<Account> accounts = new List<Account>();
+            List<Account> account = new List<Account>();
 
             string commandString = $"SELECT * FROM Users WHERE [UserName]='{username}'";
 
@@ -59,12 +59,12 @@ namespace TransportProject.DAL.Repositories
                 {
                     while (reader.Read())
                     {
-                        accounts.Add(MapToAccount(reader));
+                        account.Add(MapToAccount(reader));
                     }
                 }
             }
 
-            return accounts;
+            return account;
         }
 
         public void AddAccount(string username, string password)

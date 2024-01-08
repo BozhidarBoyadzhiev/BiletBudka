@@ -9,24 +9,31 @@ namespace TransportProject.PL.Views
 {
     public class SignUpMenu
     {
-        public static void GetSignUpMenu()
+        public static void GetSignUpMenu(string error = "")
         {
             AccountController controllerInstance = AccountController.GetInstance();
 
-            Console.Clear();
-            controllerInstance.ShowMenu();
+            controllerInstance.ShowMainMenu("BiletBudka - Sign Up");
 
-            string username;
-            string password;
+            Console.ForegroundColor = ConsoleColor.Red;
+            Console.WriteLine(error);
+            Console.ForegroundColor = ConsoleColor.White;
 
-            Console.WriteLine("SignUp Form:");
-            Console.Write("Please enter your username: ");
-            username = Console.ReadLine();
+            string username = controllerInstance.GetUserInput("Please enter your username: ");
 
-            Console.Write("Please enter your password: ");
-            password = Console.ReadLine();
+            if (username == null)
+                return; // If Escaped, return to the main menu
+
+            if (controllerInstance.UniqueUsername(username))
+                controllerInstance.Error("This username is already taken", "signup");
+
+            string password = controllerInstance.GetUserInput("Please enter your password: ");
+
+            if (password == null)
+                return;
 
             controllerInstance.SignUp(username, password);
+            LogInMenu.GetLogInMenu();
         }
     }
 }
