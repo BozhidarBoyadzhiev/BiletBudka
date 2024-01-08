@@ -13,9 +13,10 @@ namespace TransportProject.PL.Run
         {
             AccountController controllerInstance = AccountController.GetInstance();
 
-            //instance.CreateAccount("Ivan", "123");
 
-            controllerInstance.ShowLoginMenu();
+            //controllerInstance.ShowSignUpMenu();
+            //controllerInstance.ShowLoginMenu();
+            controllerInstance.ShowMainMenu();
         }
     }
 }

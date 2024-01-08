@@ -7,16 +7,21 @@ using TransportProject.PL.Controllers;
 
 namespace TransportProject.PL.Views
 {
-    public class LoginMenu
+    public class LogInMenu
     {
-        public static void GetLoginMenu()
+        public static void GetLogInMenu()
         {
+
+
             AccountController controllerInstance = AccountController.GetInstance();
+
+            Console.Clear();
+            controllerInstance.ShowMenu();
 
             string username;
             string password;
 
-            Console.WriteLine("Login Form:");
+            Console.WriteLine("LogIn Form:");
             Console.Write("Please enter your username: ");
             username = Console.ReadLine();
 

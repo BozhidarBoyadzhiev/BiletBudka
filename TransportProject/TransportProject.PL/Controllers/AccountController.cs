@@ -25,10 +25,22 @@ namespace TransportProject.PL.Controllers
 
         private AccountController() { }
 
+        public void ShowMenu()
+        {
+            MainMenu.Menu();
+        }
 
         public void ShowLoginMenu()
         {
-            LoginMenu.GetLoginMenu();
+            LogInMenu.GetLogInMenu();
+        }
+        public void ShowSignUpMenu()
+        {
+            SignUpMenu.GetSignUpMenu();
+        }
+        public void ShowMainMenu()
+        {
+            MainMenu.ShowMainMenu();
         }
 
         public void Login(string username, string password)
@@ -43,6 +55,10 @@ namespace TransportProject.PL.Controllers
                 Console.WriteLine("Wrong password");
             }
 
+        }
+        public void SignUp(string username, string password)
+        {
+            serviceInstance.CreateAccount(username, password);
         }
     }
 }
