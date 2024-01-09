@@ -13,9 +13,6 @@ namespace TransportProject.PL.Run
         {
             AccountController controllerInstance = AccountController.GetInstance();
 
-
-            //controllerInstance.ShowSignUpMenu();
-            //controllerInstance.ShowLoginMenu();
             controllerInstance.ShowMainMenu("BiletBudka");
         }
     }

@@ -34,7 +34,8 @@ namespace TransportProject.PL.Views
                 Console.WriteLine("║      1. Sign Up           2. Log In              3. Browse             4. Exit       ║");
             Console.WriteLine("╚══════════════════════════════════════════════════════════════════════════════════════╝");
 
-            AccountController controllerInstance = AccountController.GetInstance();
+            AccountController accountControllerInstance = AccountController.GetInstance();
+            TicketController ticketControllerInstance = TicketController.GetInstance();
 
             if (title == "BiletBudka" || title == "Wecome " + LogInMenu.userLogged + " to BiletBudka")
             {
@@ -43,19 +44,19 @@ namespace TransportProject.PL.Views
                 switch (keyInfo.KeyChar)
                 {
                     case '1':
-                        if (isLoggedIn) Console.WriteLine("Logged"); //controllerInstance.Profile();
-                        else controllerInstance.ShowSignUpMenu();
+                        if (isLoggedIn) Console.WriteLine("Logged"); //accountControllerInstance.Profile();
+                        else accountControllerInstance.ShowSignUpMenu();
                         break;
                     case '2':
                         if (isLoggedIn)
                         {
-                            controllerInstance.DeleteAccount(LogInMenu.userLogged);
+                            accountControllerInstance.DeleteAccount(LogInMenu.userLogged);
                             ShowMainMenu(isLoggedIn: false);
                         }
-                        else controllerInstance.ShowLoginMenu();
+                        else accountControllerInstance.ShowLoginMenu();
                         break;
                     case '3':
-                        // controllerInstance.BrowseTickets();
+                        ticketControllerInstance.ShowBrowseMenu();
                         break;
                     case '4':
                         if (isLoggedIn) ShowMainMenu(isLoggedIn: false);

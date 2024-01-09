@@ -24,8 +24,6 @@ namespace TransportProject.PL.Controllers
             return instance;
         }
 
-
-
         private AccountController() { }
 
         public void ShowLoginMenu()
