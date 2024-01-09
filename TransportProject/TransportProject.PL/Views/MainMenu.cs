@@ -9,13 +9,12 @@ namespace TransportProject.PL.Views
 {
     public class MainMenu
     {
-        public static void ShowMainMenu(string title = "BiletBudka", bool isLoggedIn = false)
+        public static void NavBar(string title = "BiletBudka")
         {
-            Console.Clear();
-
-            if (isLoggedIn) title = "Welcome " + LogInMenu.userLogged + " to BiletBudka";
 
             int titleLength = title.Length;
+            if (LogInMenu.userSession) titleLength = $"Welcome {LogInMenu.userLogged} to BiletBudka".Length;
+
             int totalLength = 121; // Total length of the menu box
 
             int spacesBefore = (totalLength - titleLength - 38) / 2; // Calculate spaces before title
@@ -23,50 +22,77 @@ namespace TransportProject.PL.Views
 
             string spaces = new string(' ', spacesBefore);
 
+
+
             Console.WriteLine("╔══════════════════════════════════════════════════════════════════════════════════════╗");
-            Console.WriteLine($"║{spaces} {title} {new string(' ', spacesAfter)} ║");
+            if (LogInMenu.userSession) Console.WriteLine($"║{spaces} Welcome {LogInMenu.userLogged} to BiletBudka  {new string(' ', spacesAfter - 1)} ║");
+            else Console.WriteLine($"║{spaces} {title} {new string(' ', spacesAfter)} ║");
             Console.WriteLine("╠══════════════════════════════════════════════════════════════════════════════════════╣");
             Console.WriteLine("║                              To go back press \"Escape\"                               ║");
             Console.WriteLine("╠══════════════════════════════════════════════════════════════════════════════════════╣");
-            if (isLoggedIn)
+            if (LogInMenu.userSession)
                 Console.WriteLine("║   1. My Tickets        2. Delete my account        3. Browse          4. Log Out     ║");
             else
                 Console.WriteLine("║      1. Sign Up           2. Log In              3. Browse             4. Exit       ║");
             Console.WriteLine("╚══════════════════════════════════════════════════════════════════════════════════════╝");
-
+        }
+        public static void HandleMenuOption(char option)
+        {
             AccountController accountControllerInstance = AccountController.GetInstance();
             TicketController ticketControllerInstance = TicketController.GetInstance();
 
-            if (title == "BiletBudka" || title == "Wecome " + LogInMenu.userLogged + " to BiletBudka")
+            switch (option)
             {
-                ConsoleKeyInfo keyInfo = Console.ReadKey(true);
+                case '1':
+                    if (LogInMenu.userSession) ticketControllerInstance.ShowProfileMenu();
+                    else accountControllerInstance.ShowSignUpMenu();
+                    break;
+                case '2':
+                    if (LogInMenu.userSession)
+                    {
+                        Console.Write("Are you sure you want to delete your account? \nIf you want to delete your account press 'y' \nIf you want to cancel the deletion press any button\n");
+                        ConsoleKeyInfo confirmation = Console.ReadKey(true);
 
-                switch (keyInfo.KeyChar)
-                {
-                    case '1':
-                        if (isLoggedIn) Console.WriteLine("Logged"); //accountControllerInstance.Profile();
-                        else accountControllerInstance.ShowSignUpMenu();
-                        break;
-                    case '2':
-                        if (isLoggedIn)
+                        if (confirmation.Key == ConsoleKey.Y)
                         {
                             accountControllerInstance.DeleteAccount(LogInMenu.userLogged);
-                            ShowMainMenu(isLoggedIn: false);
+                            LogInMenu.userSession = false;
+                            LogInMenu.userLogged = "";
                         }
-                        else accountControllerInstance.ShowLoginMenu();
-                        break;
-                    case '3':
-                        ticketControllerInstance.ShowBrowseMenu();
-                        break;
-                    case '4':
-                        if (isLoggedIn) ShowMainMenu(isLoggedIn: false);
-                        else break;
-                        break;
-                    default:
-                        if (isLoggedIn) ShowMainMenu(isLoggedIn: true);
-                        else ShowMainMenu(isLoggedIn: false);
-                        break;
-                }
+
+                        ShowMainMenu();
+                    }
+                    else accountControllerInstance.ShowLoginMenu();
+                    break;
+                case '3':
+                    ticketControllerInstance.ShowBrowseMenu();
+                    break;
+                case '4':
+                    if (LogInMenu.userSession)
+                    {
+                        LogInMenu.userSession = false;
+                        ShowMainMenu();
+                    }
+                    else break;
+                    System.Environment.Exit(0);
+                    break;
+                default:
+                    ShowMainMenu();
+                    break;
+            }
+        }
+
+        public static void ShowMainMenu(string title = "BiletBudka")
+        {
+            Console.Clear();
+            NavBar(title);
+
+            if (title == "BiletBudka")
+            {
+                
+                ConsoleKeyInfo keyInfo = Console.ReadKey(true);
+
+                HandleMenuOption(keyInfo.KeyChar);
             }
         }
     }

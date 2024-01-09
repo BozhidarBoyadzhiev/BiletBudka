@@ -11,13 +11,12 @@ namespace TransportProject.PL.Views
     {
         public static void GetBrowseMenu()
         {
-            AccountController accountControllerInstance = AccountController.GetInstance();
-            TicketController ticketControllerInstance = TicketController.GetInstance();
+            AccountController acInstance = AccountController.GetInstance();
+            TicketController tcInstance = TicketController.GetInstance();
             Console.Clear();
-            accountControllerInstance.ShowMainMenu("BiletBudka - Browse");
-            ticketControllerInstance.GetAllTickets();
 
-            string choice = accountControllerInstance.GetUserInput("What did you choose? ");
+            tcInstance.BrowseTickets();
+
         }
     }
 }

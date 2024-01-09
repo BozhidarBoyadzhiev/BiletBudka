@@ -10,11 +10,13 @@ namespace TransportProject.PL.Views
     public class LogInMenu
     {
         public static string userLogged { get; set; }
+        public static bool userSession { get; set; }
 
         public static void GetLogInMenu(string error = "")
         {
             AccountController controllerInstance = AccountController.GetInstance();
             Console.Clear();
+
             controllerInstance.ShowMainMenu("BiletBudka - Log In");
 
             Console.ForegroundColor = ConsoleColor.Red;
@@ -40,7 +42,8 @@ namespace TransportProject.PL.Views
             else
             {
                 userLogged = username;
-                controllerInstance.ShowMainMenu(isLoggedIn: true);
+                userSession = true;
+                controllerInstance.ShowMainMenu();
             }
         }
     }

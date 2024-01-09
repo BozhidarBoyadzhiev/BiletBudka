@@ -34,9 +34,9 @@ namespace TransportProject.PL.Controllers
         {
             SignUpMenu.GetSignUpMenu();
         }
-        public void ShowMainMenu(string title = "BiletBudka", bool isLoggedIn = false)
+        public void ShowMainMenu(string title = "BiletBudka")
         {
-            MainMenu.ShowMainMenu(title, isLoggedIn);
+            MainMenu.ShowMainMenu(title);
         }
 
         public string GetUserInput(string prompt)
@@ -122,6 +122,10 @@ namespace TransportProject.PL.Controllers
                 case "login":
                     LogInMenu.GetLogInMenu(errorType);
                     break;
+                case "profile":
+                    ProfileMenu.GetProfileMenu(errorType);
+                    break;
+
             }
         }
     }
