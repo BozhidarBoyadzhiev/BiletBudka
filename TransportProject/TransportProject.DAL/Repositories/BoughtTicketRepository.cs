@@ -73,21 +73,22 @@ namespace TransportProject.DAL.Repositories
         }
 
 
-        public void DeleteTicket(int id)
+        public void DeleteTicket(int userid, int ticketid)
         {
             Microsoft.Data.SqlClient.SqlConnection connection = DBConnection.GetInstance();
 
             string commandString = "UPDATE [ReservedTickets] SET " +
                 "[Passed] = @Passed " +
-                "WHERE [UserId] = @UserId";
+                "WHERE [UserId] = @UserId AND [Ticketid] = @TicketId";
 
 
             connection.Open();
 
             Microsoft.Data.SqlClient.SqlCommand command = new Microsoft.Data.SqlClient.SqlCommand(commandString, connection);
 
-            command.Parameters.AddWithValue("@Deleted", 1);
-            command.Parameters.AddWithValue("@UserId", id);
+            command.Parameters.AddWithValue("@Passed", 1);
+            command.Parameters.AddWithValue("@UserId", userid);
+            command.Parameters.AddWithValue("@TicketId", ticketid);
 
             command.ExecuteNonQuery();
 

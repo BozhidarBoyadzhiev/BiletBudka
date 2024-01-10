@@ -33,14 +33,14 @@ namespace TransportProject.BLL.Services
             return repositoryInstance.GetAllTicketsByUserId(id);
         }
 
-        public void CreateAccount(int userid, int ticketid)
+        public void CreateReservedTicket(int userid, int ticketid)
         {
             repositoryInstance.AddTicket(userid, ticketid);
         }
 
-        public void DeleteAccount(int id)
+        public void DeleteReservedTicket(int userid, int ticketid)
         {
-            repositoryInstance.DeleteTicket(id);
+            repositoryInstance.DeleteTicket(userid, ticketid);
         }
     }
 }

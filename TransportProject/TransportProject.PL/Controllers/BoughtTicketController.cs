@@ -14,6 +14,8 @@ namespace TransportProject.PL.Controllers
     {
         private static BoughtTicketController instance = null;
         private static BoughtTicketService serviceInstance = BoughtTicketService.GetInstance();
+        private int selectedIndex;
+        private int scroll = 0;
 
         public static BoughtTicketController GetInstance()
         {
@@ -27,32 +29,31 @@ namespace TransportProject.PL.Controllers
 
         private BoughtTicketController() { }
 
-        public void GetAllTickets()
+        public List<Ticket> GetAllTickets()
         {
             AccountController acInstance = AccountController.GetInstance();
-            TicketController tcInstance = TicketController.GetInstance();
             BoughtTicketController btInstance = BoughtTicketController.GetInstance();
+            TicketController tcInstance = TicketController.GetInstance();
 
-            List<Account> accounts = acInstance.GetAccount(LogInMenu.userLogged);
+            List<Account> accounts = acInstance.GetAccount(LogInMenu.userName);
+            List<Ticket> allTickets = new List<Ticket>();
 
             bool isThereAnyTicket = false;
 
-            foreach (var account in accounts)
+ 
+            List<BoughtTicket> boughtTickets = btInstance.GetAccountByUserId(LogInMenu.userId);
+
+            foreach (var boughtTicket in boughtTickets)
             {
-                List<BoughtTicket> boughtTickets = btInstance.GetAccountByUserId(account.Id);
-
-                foreach (var boughtTicket in boughtTickets)
+                if (boughtTicket.Passed == false)
                 {
-                    List<Ticket> tickets = tcInstance.GetTicketById(boughtTicket.TicketId);
+                    List<Ticket> ticketsForId = tcInstance.GetTicketById(boughtTicket.TicketId);
 
-                    foreach (var ticket in tickets)
+                    allTickets.AddRange(ticketsForId); // Add fetched tickets to the list
+
+                    if (ticketsForId.Count > 0)
                     {
-                        if (ticket.Id == boughtTicket.TicketId)
-                        {
-                            TicketController.DisplayTicketInfo(ticket);
-                            Console.WriteLine();
-                            isThereAnyTicket = true;
-                        }
+                        isThereAnyTicket = true;
                     }
                 }
             }
@@ -61,12 +62,90 @@ namespace TransportProject.PL.Controllers
             {
                 acInstance.Error("You do not have any reserved tickets.", "profile");
             }
+
+            return allTickets;
         }
 
 
-        public List<BoughtTicket> GetAccountByUserId(int id)
+
+        private void DisplayTickets(int selectedIdx, List<Ticket> tickets)
         {
-            return serviceInstance.GetAllTicketsByUserId(id);
+            Console.ForegroundColor = ConsoleColor.White;
+            Console.WriteLine("If you want to discard a ticket press \"Enter\" and make sure the red outline is at the right ticket.\nPress \"Escape\" to go back");
+
+            int visibleTicketCount = Math.Min(Console.WindowHeight - 5, tickets.Count);
+            int halfVisibleCount = visibleTicketCount / 2;
+
+            int startIdx = Math.Max(0, selectedIdx - halfVisibleCount);
+            int endIdx = Math.Min(startIdx + visibleTicketCount, tickets.Count);
+
+            for (int i = startIdx; i < endIdx; i++)
+            {
+                if (i == selectedIdx)
+                {
+                    Console.ForegroundColor = ConsoleColor.Red;
+                }
+                else
+                {
+                    Console.ForegroundColor = ConsoleColor.White;
+                }
+
+                TicketController.DisplayTicketInfo(tickets[i]);
+            }
+
+            Console.SetCursorPosition(0, scroll);
+        }
+
+        public void BrowseTickets()
+        {
+            AccountController acInstance = AccountController.GetInstance();
+            List<Ticket> tickets = GetAllTickets();
+
+            selectedIndex = 0;
+
+            ConsoleKey key;
+            do
+            {
+                Console.Clear(); // Clear only the ticket section, not the entire console
+                DisplayTickets(selectedIndex, tickets); // Pass the selectedIndex
+
+                key = Console.ReadKey(true).Key;
+
+                switch (key)
+                {
+                    case ConsoleKey.UpArrow:
+                        selectedIndex = Math.Max(0, selectedIndex - 1);
+                        scroll -= 8;
+                        break;
+                    case ConsoleKey.DownArrow:
+                        selectedIndex = Math.Min(tickets.Count - 1, selectedIndex + 1);
+
+                        scroll += 8;
+                        break;
+                    case ConsoleKey.Enter:
+                        DeleteReservedTicket(LogInMenu.userId, tickets[selectedIndex].Id);
+                        acInstance.ShowMainMenu();
+                        break;
+                    case ConsoleKey.Escape:
+                        acInstance.ShowMainMenu();
+                        break;
+                }
+            } while (key != ConsoleKey.Escape);
+        }
+
+
+        public void CreateReservedTicket(int userid, int ticketid)
+        {
+            serviceInstance.CreateReservedTicket(userid, ticketid);
+        }
+        public void DeleteReservedTicket(int userid, int ticketid)
+        {
+            serviceInstance.DeleteReservedTicket(userid, ticketid);
+        }
+
+        public List<BoughtTicket> GetAccountByUserId(int ticketid)
+        {
+            return serviceInstance.GetAllTicketsByUserId(ticketid);
         }
     }
 }

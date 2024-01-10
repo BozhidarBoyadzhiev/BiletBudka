@@ -4,6 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using TransportProject.PL.Controllers;
+using TransportProject.DAL.Models;
 
 namespace TransportProject.PL.Views
 {
@@ -11,12 +12,11 @@ namespace TransportProject.PL.Views
     {
         public static void GetProfileMenu(string error = "")
         {
-            AccountController acInstance = AccountController.GetInstance();
             BoughtTicketController btInstance = BoughtTicketController.GetInstance();
 
             if (error == "")
             {
-                btInstance.GetAllTickets();
+                btInstance.BrowseTickets();
             }
 
             Console.ForegroundColor = ConsoleColor.Red;

@@ -4,6 +4,8 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using TransportProject.PL.Controllers;
+using TransportProject.BLL.Services;
+using TransportProject.DAL.Models;
 
 namespace TransportProject.PL.Views
 {
@@ -15,7 +17,9 @@ namespace TransportProject.PL.Views
             TicketController tcInstance = TicketController.GetInstance();
             Console.Clear();
 
-            tcInstance.BrowseTickets();
+            List<Ticket> tickets = tcInstance.GetAllTickets();
+
+            tcInstance.BrowseTickets(tickets);
 
         }
     }

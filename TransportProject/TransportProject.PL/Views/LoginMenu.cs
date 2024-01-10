@@ -9,7 +9,8 @@ namespace TransportProject.PL.Views
 {
     public class LogInMenu
     {
-        public static string userLogged { get; set; }
+        public static string userName { get; set; }
+        public static int userId { get; set; }
         public static bool userSession { get; set; }
 
         public static void GetLogInMenu(string error = "")
@@ -41,8 +42,14 @@ namespace TransportProject.PL.Views
                 controllerInstance.Error("This account has been deleted.", "login");
             else
             {
-                userLogged = username;
                 userSession = true;
+
+                foreach(var field in controllerInstance.GetAccount(username))
+                {
+                    userId = field.Id;
+                    userName = field.UserName;
+                }
+
                 controllerInstance.ShowMainMenu();
             }
         }

@@ -11,9 +11,9 @@ namespace TransportProject.PL.Views
     {
         public static void NavBar(string title = "BiletBudka")
         {
-
+            Console.ForegroundColor = ConsoleColor.White;
             int titleLength = title.Length;
-            if (LogInMenu.userSession) titleLength = $"Welcome {LogInMenu.userLogged} to BiletBudka".Length;
+            if (LogInMenu.userSession) titleLength = $"Welcome {LogInMenu.userName} to BiletBudka".Length;
 
             int totalLength = 121; // Total length of the menu box
 
@@ -22,10 +22,8 @@ namespace TransportProject.PL.Views
 
             string spaces = new string(' ', spacesBefore);
 
-
-
             Console.WriteLine("╔══════════════════════════════════════════════════════════════════════════════════════╗");
-            if (LogInMenu.userSession) Console.WriteLine($"║{spaces} Welcome {LogInMenu.userLogged} to BiletBudka  {new string(' ', spacesAfter - 1)} ║");
+            if (LogInMenu.userSession) Console.WriteLine($"║{spaces} Welcome {LogInMenu.userName} to BiletBudka  {new string(' ', spacesAfter - 1)} ║");
             else Console.WriteLine($"║{spaces} {title} {new string(' ', spacesAfter)} ║");
             Console.WriteLine("╠══════════════════════════════════════════════════════════════════════════════════════╣");
             Console.WriteLine("║                              To go back press \"Escape\"                               ║");
@@ -55,9 +53,9 @@ namespace TransportProject.PL.Views
 
                         if (confirmation.Key == ConsoleKey.Y)
                         {
-                            accountControllerInstance.DeleteAccount(LogInMenu.userLogged);
+                            accountControllerInstance.DeleteAccount(LogInMenu.userName);
                             LogInMenu.userSession = false;
-                            LogInMenu.userLogged = "";
+                            LogInMenu.userName = "";
                         }
 
                         ShowMainMenu();
@@ -73,7 +71,6 @@ namespace TransportProject.PL.Views
                         LogInMenu.userSession = false;
                         ShowMainMenu();
                     }
-                    else break;
                     System.Environment.Exit(0);
                     break;
                 default:

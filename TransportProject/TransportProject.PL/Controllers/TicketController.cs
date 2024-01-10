@@ -13,8 +13,7 @@ namespace TransportProject.PL.Controllers
     {
         private static TicketController instance = null;
         private static TicketService serviceInstance = TicketService.GetInstance();
-        private List<Ticket> tickets;
-        private int selectedIndex;
+        private int selectedIndex = 0;
         private int scroll = 0;
 
         public static TicketController GetInstance()
@@ -34,47 +33,7 @@ namespace TransportProject.PL.Controllers
             return serviceInstance.GetTicketById(id);
         }
 
-        public void BrowseTickets()
-        {
-            tickets = serviceInstance.GetAllTickets();
-            selectedIndex = 0;
-
-            ConsoleKey key;
-            do
-            {
-                Console.Clear(); // Clear only the ticket section, not the entire console
-                DisplayTickets(selectedIndex); // Pass the selectedIndex
-
-                key = Console.ReadKey(true).Key;
-
-                switch (key)
-                {
-                    case ConsoleKey.UpArrow:
-                        selectedIndex = Math.Max(0, selectedIndex - 1);
-                            scroll -= 8;
-                        break;
-                    case ConsoleKey.DownArrow:
-                        selectedIndex = Math.Min(tickets.Count - 1, selectedIndex + 1);
-
-                            scroll += 8;
-                        break;
-                    case ConsoleKey.Enter:
-                        if (tickets.Count > 0)
-                        {
-                            Ticket selectedTicket = tickets[selectedIndex];
-                            // Pass the ID to a function
-                            ProcessSelectedTicket(selectedTicket.Id);
-                        }
-                        break;
-                    case ConsoleKey.Escape:
-                        AccountController acInstance = AccountController.GetInstance();
-                        acInstance.ShowMainMenu();
-                        break;
-                }
-            } while (key != ConsoleKey.Escape);
-        }
-
-        private void DisplayTickets(int selectedIdx)
+        private void DisplayTickets(int selectedIdx, List<Ticket> tickets)
         {
             if (LogInMenu.userSession) Console.WriteLine("If you want to buy a ticket press \"Enter\" and make sure the green outline is at the right ticket.\nPress \"Escape\" to go back");
             else
@@ -112,12 +71,70 @@ namespace TransportProject.PL.Controllers
             Console.SetCursorPosition(0, scroll);
         }
 
-
-
-        private void ProcessSelectedTicket(int ticketId)
+        public void BrowseTickets(List<Ticket> tickets)
         {
-            // Handle the selected ticket's ID here
-            Console.WriteLine($"Selected Ticket ID: {ticketId}");
+            AccountController acInstance = AccountController.GetInstance();
+
+            ConsoleKey key;
+            do
+            {
+                Console.Clear(); // Clear only the ticket section, not the entire console
+                DisplayTickets(selectedIndex, tickets); // Pass the selectedIndex
+
+                key = Console.ReadKey(true).Key;
+
+                switch (key)
+                {
+                    case ConsoleKey.UpArrow:
+                        selectedIndex = Math.Max(0, selectedIndex - 1);
+                        scroll -= 8;
+                        break;
+                    case ConsoleKey.DownArrow:
+                        selectedIndex = Math.Min(tickets.Count - 1, selectedIndex + 1);
+
+                        scroll += 8;
+                        break;
+                    case ConsoleKey.Enter:
+                        if (tickets.Count > 0)
+                        {
+                            if (LogInMenu.userSession)
+                            {
+                                BoughtTicketController btController = BoughtTicketController.GetInstance();
+                                Ticket selectedTicket = tickets[selectedIndex];
+
+                                List<BoughtTicket> boughtTickets = btController.GetAccountByUserId(LogInMenu.userId);
+
+                                bool hasTicket = false;
+
+                                foreach (var bTicket in boughtTickets)
+                                {
+                                    if (bTicket.TicketId == selectedTicket.Id)
+                                    {
+                                        hasTicket = true;
+                                        break;
+                                    }
+                                }
+
+                                if (hasTicket)
+                                {
+                                    BrowseTickets(tickets);
+                                    Console.WriteLine("You cannot buy the same ticket twice!");
+                                }
+                                else
+                                {
+                                    btController.CreateReservedTicket(LogInMenu.userId, selectedTicket.Id);
+                                    acInstance.ShowMainMenu();
+                                }
+                            }
+                        }
+                        //scroll = 0;
+                        break;
+
+                    case ConsoleKey.Escape:
+                        acInstance.ShowMainMenu();
+                        break;
+                }
+            } while (key != ConsoleKey.Escape);
         }
 
         public static void DisplayTicketInfo(Ticket ticket)
@@ -134,7 +151,7 @@ namespace TransportProject.PL.Controllers
             Console.WriteLine("╚═════════════════════════════════════════════╝");
         }
 
-        public void GetAllTickets()
+        public void DisplayAllTickets()
         {
             List<Ticket> tickets = serviceInstance.GetAllTickets();
 
@@ -142,6 +159,11 @@ namespace TransportProject.PL.Controllers
             {
                 DisplayTicketInfo(ticket);
             }
+        }
+
+        public List<Ticket> GetAllTickets()
+        {
+            return serviceInstance.GetAllTickets();
         }
 
         public void ShowProfileMenu()
