@@ -27,7 +27,7 @@ namespace TransportProject.PL.Views
             if (controllerInstance.UniqueUsername(username))
                 controllerInstance.Error("This username is already taken", "signup");
 
-            string password = controllerInstance.GetUserInput("Please enter your password: ");
+            string password = controllerInstance.GetUserInput("Please enter your password: ", isPassword: true);
 
             if (password == null)
                 return;

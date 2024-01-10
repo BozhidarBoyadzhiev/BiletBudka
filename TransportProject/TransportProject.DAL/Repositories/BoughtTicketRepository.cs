@@ -94,5 +94,26 @@ namespace TransportProject.DAL.Repositories
 
             connection.Close();
         }
+
+        public void DeleteAllTicketsByTicketId(int ticketid)
+        {
+            Microsoft.Data.SqlClient.SqlConnection connection = DBConnection.GetInstance();
+
+            string commandString = "UPDATE [ReservedTickets] SET " +
+                "[Passed] = @Passed " +
+                "WHERE [Ticketid] = @TicketId";
+
+
+            connection.Open();
+
+            Microsoft.Data.SqlClient.SqlCommand command = new Microsoft.Data.SqlClient.SqlCommand(commandString, connection);
+
+            command.Parameters.AddWithValue("@Passed", 1);
+            command.Parameters.AddWithValue("@TicketId", ticketid);
+
+            command.ExecuteNonQuery();
+
+            connection.Close();
+        }
     }
 }

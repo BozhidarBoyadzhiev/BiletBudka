@@ -45,6 +45,28 @@ namespace TransportProject.DAL.Repositories
             return account;
         }
 
+        public List<Account> GetAccounts()
+        {
+            List<Account> account = new List<Account>();
+
+            string commandString = $"SELECT * FROM Users";
+
+            using (Microsoft.Data.SqlClient.SqlConnection connection = DBConnection.GetInstance())
+            {
+                connection.Open();
+
+                using (SqlCommand command = new SqlCommand(commandString, connection))
+                using (SqlDataReader reader = command.ExecuteReader())
+                {
+                    while (reader.Read())
+                    {
+                        account.Add(MapToAccount(reader));
+                    }
+                }
+            }
+
+            return account;
+        }
         public List<Account> GetAccountByName(string username)
         {
             List<Account> account = new List<Account>();
@@ -94,7 +116,7 @@ namespace TransportProject.DAL.Repositories
             string commandString = "UPDATE [Users] SET " +
                 "[UserName] = @UserName, " +
                 "[Password] = @Password, " +
-                "[UserLevel] = @UserLevel " +
+                "[UserLevel] = @UserLevel, " +
                 "[Deleted] = @Deleted " +
                 "WHERE [UserId] = @UserId";
 
@@ -103,8 +125,10 @@ namespace TransportProject.DAL.Repositories
 
             Microsoft.Data.SqlClient.SqlCommand command = new Microsoft.Data.SqlClient.SqlCommand(commandString, connection);
 
+            string hashedPassword = ConvertToMD5(password);
+
             command.Parameters.AddWithValue("@UserName", username);
-            command.Parameters.AddWithValue("@Password", password);
+            command.Parameters.AddWithValue("@Password", hashedPassword);
             command.Parameters.AddWithValue("@UserLevel", userlevel);
             command.Parameters.AddWithValue("@Deleted", deleted);
             command.Parameters.AddWithValue("@UserId", id);

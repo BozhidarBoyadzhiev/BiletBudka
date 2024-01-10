@@ -42,5 +42,10 @@ namespace TransportProject.BLL.Services
         {
             repositoryInstance.DeleteTicket(userid, ticketid);
         }
+
+        public void DeleteAllTicketsByTicketId(int ticketid)
+        {
+            repositoryInstance.DeleteAllTicketsByTicketId(ticketid);
+        }
     }
 }

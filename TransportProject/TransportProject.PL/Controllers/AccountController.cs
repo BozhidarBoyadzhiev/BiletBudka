@@ -13,6 +13,8 @@ namespace TransportProject.PL.Controllers
     {
         private static AccountController instance = null;
         private static AccountService serviceInstance = AccountService.GetInstance();
+        private int selectedIndex = 0;
+        private int scroll = 0;
 
         public static AccountController GetInstance()
         {
@@ -38,8 +40,12 @@ namespace TransportProject.PL.Controllers
         {
             MainMenu.ShowMainMenu(title);
         }
+        public void ShowManageAccounts()
+        {
+            ManageAccounts.GetManageAccounts();
+        }
 
-        public string GetUserInput(string prompt)
+        public string GetUserInput(string prompt, bool isPassword = false)
         {
 
             Console.Write(prompt);
@@ -68,7 +74,11 @@ namespace TransportProject.PL.Controllers
                 else if (!char.IsControl(keyInfo.KeyChar))
                 {
                     input += keyInfo.KeyChar;
-                    Console.Write(keyInfo.KeyChar); // Display character typed
+
+                    if (isPassword)
+                        Console.Write("*");
+                    else
+                        Console.Write(keyInfo.KeyChar);
                 }
             }
         }
@@ -98,9 +108,14 @@ namespace TransportProject.PL.Controllers
             return AccountService.CheckUnderThreeSymbols(username, password);
         }
 
-        public List<Account> GetAccount(string username)
+        public List<Account> GetAccountByName(string username)
         {
-            return serviceInstance.GetAccount(username);
+            return serviceInstance.GetAccountByName(username);
+        }
+
+        public List<Account> GetAccounts()
+        {
+            return serviceInstance.GetAccounts();
         }
 
         public void SignUp(string username, string password)
@@ -110,6 +125,11 @@ namespace TransportProject.PL.Controllers
         public void DeleteAccount(string username)
         {
             serviceInstance.DeleteAccount(username);
+        }
+
+        public void UpdateAccount(int id, string username, string password, string userlevel = "user", bool deleted = false)
+        {
+            serviceInstance.UpdateAccount(id, username, password, userlevel, deleted);
         }
 
         public void Error(string errorType, string whereFrom)
@@ -127,6 +147,135 @@ namespace TransportProject.PL.Controllers
                     break;
 
             }
+        }
+
+        public void BrowseUsers(List<Account> account, string message = "To update user's information press \"Enter\"\nTo delete user press \"Backspace\" \nPress \"Escape\" to go back")
+        {
+            AccountController acInstance = AccountController.GetInstance();
+
+            ConsoleKey key;
+            do
+            {
+                Console.Clear(); // Clear only the ticket section, not the entire console
+                DisplayTickets(selectedIndex, account, message);
+
+                key = Console.ReadKey(true).Key;
+
+                switch (key)
+                {
+                    case ConsoleKey.UpArrow:
+                        selectedIndex = Math.Max(0, selectedIndex - 1);
+                        scroll -= 8;
+                        break;
+                    case ConsoleKey.DownArrow:
+                        selectedIndex = Math.Min(account.Count - 1, selectedIndex + 1);
+
+                        scroll += 8;
+                        break;
+                    case ConsoleKey.Backspace:
+                        Console.Clear();
+
+                        if (account[selectedIndex].UserLevel != "user")
+                        {
+                            BrowseUsers(account, "You cannot delete another admin's account.\nPress any button to go back.");
+                        }
+                        else if (account[selectedIndex].Deleted == true)
+                        {
+                            BrowseUsers(account, "You cannot delete a user's account when it's already deleted");
+                        }
+
+                        Console.Write("Are you sure you want to delete your account? \nIf you want to delete your account press 'y' \nIf you want to cancel the deletion press any button\n");
+
+                        ConsoleKeyInfo confirmation = Console.ReadKey(true);
+
+                        if (confirmation.Key == ConsoleKey.Y && account[selectedIndex].UserLevel == "user")
+                        {
+                            DeleteAccount(account[selectedIndex].UserName);
+                        }
+
+                        scroll = 0;
+                        break;
+                    case ConsoleKey.Enter:
+                        Console.Clear();
+                        if (account[selectedIndex].UserLevel != "user")
+                        {
+                            BrowseUsers(account, "You cannot update another admin's account.");
+                        }
+
+                        string username = GetUserInput("Please enter the new username: ");
+
+                        if (username == null)
+                            return; // If Escaped, return to the main menu
+
+                        string password = GetUserInput("Please enter the new password: ", isPassword: true);
+
+                        if (password == null)
+                            return; // If Escaped, return to the main menu
+
+                        if (IsEmpty(username, password) == true)
+                            BrowseUsers(account, "Username/password input is required");
+
+                        string confirm = GetUserInput("Enter your password to confirm or type \"cancel\": ", isPassword: true);
+
+                        if (confirm == null)
+                            return; // If Escaped, return to the main menu
+
+                        if (confirm != "cancel" && VerifyPassword(LogInMenu.userName, confirm))
+                        {
+                            account[selectedIndex].UserName = username;
+
+                            UpdateAccount(account[selectedIndex].Id, username, password);
+                            BrowseUsers(account);
+                        }
+                        else
+                            BrowseUsers(account, "Wrong password or you canceled the update process.");
+
+                        scroll = 0;
+                        break;
+
+                    case ConsoleKey.Escape:
+                        acInstance.ShowMainMenu();
+                        break;
+                }
+            } while (key != ConsoleKey.Escape);
+        }
+
+        private void DisplayTickets(int selectedIdx, List<Account> account, string message = "To update user's information press \"Enter\"\nTo delete user press \"Backspace\" \nPress \"Escape\" to go back")
+        {
+            Console.WriteLine(message);
+
+            int visibleTicketCount = Math.Min(Console.WindowHeight - 5, account.Count);
+            int halfVisibleCount = visibleTicketCount / 2;
+
+            int startIdx = Math.Max(0, selectedIdx - halfVisibleCount);
+            int endIdx = Math.Min(startIdx + visibleTicketCount, account.Count);
+
+            for (int i = startIdx; i < endIdx; i++)
+            {
+                if (i == selectedIdx)
+                {
+                    Console.ForegroundColor = ConsoleColor.Green;
+                }
+                else
+                {
+                    Console.ForegroundColor = ConsoleColor.White;
+                }
+
+                DisplayUser(account[i]);
+                Console.ForegroundColor = ConsoleColor.White;
+            }
+
+            Console.SetCursorPosition(0, scroll);
+        }
+        public void DisplayUser(Account account)
+        {
+            Console.WriteLine("╔════════════════════════════════╗");
+            Console.WriteLine($"║ Id: {account.Id,-26} ║");
+            Console.WriteLine($"║ Username: {account.UserName,-20} ║");
+            Console.WriteLine($"║ Password:   ***************    ║");
+            Console.WriteLine($"║ User Level:   {account.UserLevel,-13}    ║");
+            Console.WriteLine($"║ Is the account deleted:    {(account.Deleted ? "Yes" : "No"),-3} ║");
+            Console.WriteLine("╚════════════════════════════════╝");
         }
     }
 }

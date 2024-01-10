@@ -6,6 +6,7 @@ using System.Threading.Tasks;
 using TransportProject.BLL.Services;
 using TransportProject.PL.Views;
 using TransportProject.DAL.Models;
+using System.Data.SqlTypes;
 
 namespace TransportProject.PL.Controllers
 {
@@ -31,6 +32,15 @@ namespace TransportProject.PL.Controllers
         public List<Ticket> GetTicketById(int id)
         {
             return serviceInstance.GetTicketById(id);
+        }
+        public void UpdateTicket(int id, string typeofvehicle, string depPlace, string arrivPlace, double price, SqlDateTime depTime, SqlDateTime arrivDate, bool passed = false)
+        {
+            serviceInstance.UpdateTicket(id, typeofvehicle, depPlace, arrivPlace, price, depTime, arrivDate, passed);
+        }
+
+        public void DeleteTicket(int id)
+        {
+            serviceInstance.DeleteTicket(id);
         }
 
         private void DisplayTickets(int selectedIdx, List<Ticket> tickets)
@@ -102,7 +112,7 @@ namespace TransportProject.PL.Controllers
                                 BoughtTicketController btController = BoughtTicketController.GetInstance();
                                 Ticket selectedTicket = tickets[selectedIndex];
 
-                                List<BoughtTicket> boughtTickets = btController.GetAccountByUserId(LogInMenu.userId);
+                                List<BoughtTicket> boughtTickets = btController.GetTicketsByUserId(LogInMenu.userId);
 
                                 bool hasTicket = false;
 
@@ -118,7 +128,6 @@ namespace TransportProject.PL.Controllers
                                 if (hasTicket)
                                 {
                                     BrowseTickets(tickets);
-                                    Console.WriteLine("You cannot buy the same ticket twice!");
                                 }
                                 else
                                 {
@@ -137,7 +146,7 @@ namespace TransportProject.PL.Controllers
             } while (key != ConsoleKey.Escape);
         }
 
-        public static void DisplayTicketInfo(Ticket ticket)
+        public void DisplayTicketInfo(Ticket ticket)
         {
                 
 

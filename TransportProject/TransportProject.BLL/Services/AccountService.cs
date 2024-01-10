@@ -23,7 +23,12 @@ namespace TransportProject.BLL.Services
 
         }
 
-        public List<Account> GetAccount(string username)
+        public List<Account> GetAccounts()
+        {
+            return repositoryInstance.GetAccounts();
+        }
+
+        public List<Account> GetAccountByName(string username)
         {
             return repositoryInstance.GetAccountByName(username);
         }
@@ -33,7 +38,7 @@ namespace TransportProject.BLL.Services
             repositoryInstance.AddAccount(username, password);
         }
 
-        public void UpdateAccount(int id, string username, string password, string userlevel, bool deleted)
+        public void UpdateAccount(int id, string username, string password, string userlevel = "user", bool deleted = false)
         {
             repositoryInstance.UpdateAccount(id, username, password, userlevel, deleted);
         }

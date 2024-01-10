@@ -13,6 +13,7 @@ namespace TransportProject.PL.Controllers
     public class BoughtTicketController
     {
         private static BoughtTicketController instance = null;
+        private static TicketController tInstance = TicketController.GetInstance();
         private static BoughtTicketService serviceInstance = BoughtTicketService.GetInstance();
         private int selectedIndex;
         private int scroll = 0;
@@ -35,13 +36,13 @@ namespace TransportProject.PL.Controllers
             BoughtTicketController btInstance = BoughtTicketController.GetInstance();
             TicketController tcInstance = TicketController.GetInstance();
 
-            List<Account> accounts = acInstance.GetAccount(LogInMenu.userName);
+            List<Account> accounts = acInstance.GetAccountByName(LogInMenu.userName);
             List<Ticket> allTickets = new List<Ticket>();
 
             bool isThereAnyTicket = false;
 
  
-            List<BoughtTicket> boughtTickets = btInstance.GetAccountByUserId(LogInMenu.userId);
+            List<BoughtTicket> boughtTickets = btInstance.GetTicketsByUserId(LogInMenu.userId);
 
             foreach (var boughtTicket in boughtTickets)
             {
@@ -90,7 +91,7 @@ namespace TransportProject.PL.Controllers
                     Console.ForegroundColor = ConsoleColor.White;
                 }
 
-                TicketController.DisplayTicketInfo(tickets[i]);
+                tInstance.DisplayTicketInfo(tickets[i]);
             }
 
             Console.SetCursorPosition(0, scroll);
@@ -133,6 +134,10 @@ namespace TransportProject.PL.Controllers
             } while (key != ConsoleKey.Escape);
         }
 
+        public void DeleteAllTicketsByTicketId(int ticketid)
+        {
+            serviceInstance.DeleteAllTicketsByTicketId(ticketid);
+        }
 
         public void CreateReservedTicket(int userid, int ticketid)
         {
@@ -143,7 +148,7 @@ namespace TransportProject.PL.Controllers
             serviceInstance.DeleteReservedTicket(userid, ticketid);
         }
 
-        public List<BoughtTicket> GetAccountByUserId(int ticketid)
+        public List<BoughtTicket> GetTicketsByUserId(int ticketid)
         {
             return serviceInstance.GetAllTicketsByUserId(ticketid);
         }

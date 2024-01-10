@@ -11,6 +11,7 @@ namespace TransportProject.PL.Views
     {
         public static string userName { get; set; }
         public static int userId { get; set; }
+        public static string userType { get; set; }
         public static bool userSession { get; set; }
 
         public static void GetLogInMenu(string error = "")
@@ -29,7 +30,7 @@ namespace TransportProject.PL.Views
             if (username == null)
                 return; // If Escaped, return to the main menu
 
-            string password = controllerInstance.GetUserInput("Please enter your password: ");
+            string password = controllerInstance.GetUserInput("Please enter your password: ", isPassword: true);
 
             if (password == null)
                 return; // If Escaped, return to the main menu
@@ -44,10 +45,11 @@ namespace TransportProject.PL.Views
             {
                 userSession = true;
 
-                foreach(var field in controllerInstance.GetAccount(username))
+                foreach(var field in controllerInstance.GetAccountByName(username))
                 {
                     userId = field.Id;
                     userName = field.UserName;
+                    userType = field.UserLevel;
                 }
 
                 controllerInstance.ShowMainMenu();

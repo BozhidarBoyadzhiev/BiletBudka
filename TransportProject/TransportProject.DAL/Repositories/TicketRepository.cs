@@ -118,11 +118,11 @@ namespace TransportProject.DAL.Repositories
             string commandString = "UPDATE [Tickets] SET " +
                 "[TypeOfVehicle] = @TypeOfVehicle, " +
                 "[DeparturePlace] = @DeparturePlace, " +
-                "[ArrivalPlace] = @ArrivalPlace " +
-                "[TicketPrice] = @TicketPrice" +
-                "[DepartureDate] = @DepartureDate " +
-                "[ArrivalDate] = @ArrivalDate" +
-                "[Passed] = @Passed" +
+                "[ArrivalPlace] = @ArrivalPlace, " +
+                "[TicketPrice] = @TicketPrice, " +
+                "[DepartureDate] = @DepartureDate, " +
+                "[ArrivalDate] = @ArrivalDate, " +
+                "[Passed] = @Passed " +
                 "WHERE [TicketId] = @TicketId";
 
 
@@ -157,7 +157,7 @@ namespace TransportProject.DAL.Repositories
 
             Microsoft.Data.SqlClient.SqlCommand command = new Microsoft.Data.SqlClient.SqlCommand(commandString, connection);
 
-            command.Parameters.AddWithValue("@Deleted", 1);
+            command.Parameters.AddWithValue("@Passed", 1);
             command.Parameters.AddWithValue("@TicketId", id);
 
             command.ExecuteNonQuery();
