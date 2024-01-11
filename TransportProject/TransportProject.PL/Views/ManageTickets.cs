@@ -1,24 +1,24 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using TransportProject.PL.Controllers;
+﻿using TransportProject.PL.Controllers;
 using TransportProject.DAL.Models;
 
 namespace TransportProject.PL.Views
 {
     public class ManageTicketsMenu
     {
+        // Display the manage tickets menu
         public static void GetManageTickets()
         {
+            // Get instances of TicketController and ManageTicketsController
             TicketController tcInstance = TicketController.GetInstance();
-            ManageTicketsController mtIstance = ManageTicketsController.GetInstance();
+            ManageTicketsController mtInstance = ManageTicketsController.GetInstance();
+
             Console.Clear();
 
+            // Get the list of all tickets from the TicketController
             List<Ticket> tickets = tcInstance.GetAllTickets();
 
-            mtIstance.BrowseTickets(tickets);
+            // Browse and manage the tickets using ManageTicketsController
+            mtInstance.BrowseTickets(tickets);
         }
     }
 }

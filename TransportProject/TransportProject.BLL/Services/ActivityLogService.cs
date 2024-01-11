@@ -1,9 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Data.SqlTypes;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using System.Data.SqlTypes;
 using TransportProject.DAL.Models;
 using TransportProject.DAL.Repositories;
 
@@ -14,6 +9,7 @@ namespace TransportProject.BLL.Services
         private static ActivityLogService instance = null;
         private static ActivityLogRepository repositoryInstance = ActivityLogRepository.GetInstance();
 
+        // Singleton pattern to ensure only one instance of ActivityLogService
         public static ActivityLogService GetInstance()
         {
             if (instance == null)
@@ -26,17 +22,18 @@ namespace TransportProject.BLL.Services
 
         private ActivityLogService()
         {
-
         }
 
+        // Retrieve all activity logs
         public List<ActivityLog> GetActivityLogs()
         {
             return repositoryInstance.GetActivityLog();
         }
 
-        public void CreateActivity(int userid, string activity, SqlDateTime timestamp)
+        // Create a new activity log
+        public void CreateActivity(int userId, string activity, SqlDateTime timestamp)
         {
-            repositoryInstance.AddActivity(userid, activity, timestamp);
+            repositoryInstance.AddActivity(userId, activity, timestamp);
         }
     }
 }

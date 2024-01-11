@@ -1,8 +1,5 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using TransportProject.BLL.Services;
 using TransportProject.PL.Views;
 using TransportProject.DAL.Models;
@@ -29,26 +26,33 @@ namespace TransportProject.PL.Controllers
 
         private AccountController() { }
 
+        // Display the login menu
         public void ShowLoginMenu()
         {
             LogInMenu.GetLogInMenu();
         }
+
+        // Display the sign-up menu
         public void ShowSignUpMenu()
         {
             SignUpMenu.GetSignUpMenu();
         }
+
+        // Display the main menu
         public void ShowMainMenu(string title = "BiletBudka")
         {
             MainMenu.ShowMainMenu(title);
         }
+
+        // Display the manage accounts menu
         public void ShowManageAccounts()
         {
             ManageAccounts.GetManageAccounts();
         }
 
+        // Get user input (including password input)
         public string GetUserInput(string prompt, bool isPassword = false)
         {
-
             Console.Write(prompt);
             string input = "";
 
@@ -84,55 +88,67 @@ namespace TransportProject.PL.Controllers
             }
         }
 
+        // Check if a username is unique
         public bool UniqueUsername(string username)
         {
             return AccountService.UniqueUsername(username);
         }
 
+        // Verify user password
         public bool VerifyPassword(string username, string password)
         {
             return AccountService.VerifyPassword(username, password);
         }
 
+        // Check if the account is deleted
         public bool IsDeleted(string username)
         {
             return AccountService.IsDeleted(username);
         }
 
+        // Check if username and password are empty
         public bool IsEmpty(string username, string password)
         {
             return AccountService.IsEmpty(username, password);
         }
 
+        // Check if username and password have at least three symbols
         public bool CheckUnderThreeSymbols(string username, string password)
         {
             return AccountService.CheckUnderThreeSymbols(username, password);
         }
 
+        // Get an account by username
         public List<Account> GetAccountByName(string username)
         {
             return serviceInstance.GetAccountByName(username);
         }
 
+        // Get all accounts
         public List<Account> GetAccounts()
         {
             return serviceInstance.GetAccounts();
         }
 
+        // Create a new account
         public void SignUp(string username, string password)
         {
             serviceInstance.CreateAccount(username, password);
         }
+
+        // Delete an account
         public void DeleteAccount(string username)
         {
             serviceInstance.DeleteAccount(username);
         }
 
+        // Update an account
         public void UpdateAccount(int id, string username, string password, string userlevel = "user", bool deleted = false)
         {
             serviceInstance.UpdateAccount(id, username, password, userlevel, deleted);
         }
 
+        // Display an error message based on the context
         public void Error(string errorType, string whereFrom)
         {
             switch (whereFrom)
@@ -146,10 +162,10 @@ namespace TransportProject.PL.Controllers
                 case "profile":
                     ProfileMenu.GetProfileMenu(errorType);
                     break;
-
             }
         }
 
+        // Browse and manage users (update or delete)
         public void BrowseUsers(List<Account> account, string message = "To update user's information press \"Enter\"\nTo delete user press \"Backspace\" \nPress \"Escape\" to go back")
         {
             AccountController acInstance = AccountController.GetInstance();
@@ -157,7 +173,7 @@ namespace TransportProject.PL.Controllers
             ConsoleKey key;
             do
             {
-                Console.Clear(); // Clear only the ticket section, not the entire console
+                Console.Clear();
                 DisplayTickets(selectedIndex, account, message);
 
                 key = Console.ReadKey(true).Key;
@@ -170,7 +186,6 @@ namespace TransportProject.PL.Controllers
                         break;
                     case ConsoleKey.DownArrow:
                         selectedIndex = Math.Min(account.Count - 1, selectedIndex + 1);
-
                         scroll += 8;
                         break;
                     case ConsoleKey.Backspace:
@@ -226,13 +241,12 @@ namespace TransportProject.PL.Controllers
                             if (password == null)
                                 return; // If Escaped, return to the main menu
 
-                            account[selectedIndex].Password = password;                            
-                            
+                            account[selectedIndex].Password = password;
+
                             string userlevel = GetUserInput("Please enter \"user\" or \"admin\": ");
 
                             if (userlevel == null)
                                 return; // If Escaped, return to the main menu
-
 
                             if (userlevel != "user" || userlevel != "admin")
                             {
@@ -281,6 +295,7 @@ namespace TransportProject.PL.Controllers
             } while (key != ConsoleKey.Escape);
         }
 
+        // Display user information
         private void DisplayTickets(int selectedIdx, List<Account> account, string message = "To update user's information press \"Enter\"\nTo delete user press \"Backspace\" \nPress \"Escape\" to go back")
         {
             Console.WriteLine(message);
@@ -311,6 +326,8 @@ namespace TransportProject.PL.Controllers
 
             Console.SetCursorPosition(0, scroll);
         }
+
+        // Display user information in a formatted manner
         public void DisplayUser(Account account)
         {
             Console.WriteLine("╔════════════════════════════════╗");

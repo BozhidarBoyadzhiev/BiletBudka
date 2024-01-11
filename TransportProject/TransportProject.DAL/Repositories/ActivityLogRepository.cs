@@ -1,7 +1,6 @@
 ﻿using Microsoft.Data.SqlClient;
 using StorageManagementSystem.SqlConnection.Data;
 using System.Data.SqlTypes;
-using System.Diagnostics;
 using TransportProject.DAL.Models;
 
 namespace TransportProject.DAL.Repositories
@@ -22,21 +21,24 @@ namespace TransportProject.DAL.Repositories
 
         private ActivityLogRepository() { }
 
-        public ActivityLog MapToAccount(SqlDataReader reader)
+        // Map SqlDataReader to ActivityLog object
+        public ActivityLog MapToActivityLog(SqlDataReader reader)
         {
-            ActivityLog activitylog = new ActivityLog();
+            ActivityLog activityLog = new ActivityLog
+            {
+                LogId = reader.GetInt32(0),
+                UserId = reader.GetInt32(1),
+                Activity = reader.GetString(2),
+                Timestamp = reader.GetSqlDateTime(3)
+            };
 
-            activitylog.LogId = reader.GetInt32(0);
-            activitylog.UserId = reader.GetInt32(1);
-            activitylog.Activity = reader.GetString(2);
-            activitylog.Timestamp = reader.GetSqlDateTime(3);
-
-            return activitylog;
+            return activityLog;
         }
 
+        // Retrieve all activity logs, ordered by LogId in descending order
         public List<ActivityLog> GetActivityLog()
         {
-            List<ActivityLog> activitylog = new List<ActivityLog>();
+            List<ActivityLog> activityLogs = new List<ActivityLog>();
 
             string commandString = $"SELECT * FROM ActivityLog ORDER BY LogId DESC";
 
@@ -49,31 +51,35 @@ namespace TransportProject.DAL.Repositories
                 {
                     while (reader.Read())
                     {
-                        activitylog.Add(MapToAccount(reader));
+                        activityLogs.Add(MapToActivityLog(reader));
                     }
                 }
             }
 
-            return activitylog;
+            return activityLogs;
         }
 
-        public void AddActivity(int userid, string activity, SqlDateTime timestamp)
+        // Add a new activity log
+        public void AddActivity(int userId, string activity, SqlDateTime timestamp)
         {
             Microsoft.Data.SqlClient.SqlConnection connection = DBConnection.GetInstance();
 
             connection.Open();
 
-            string commandString = $"INSERT INTO ActivityLog " +
-                $"([UserId],[Activity],[Timestamp]) " +
-                $"VALUES(@UserId,@Activity,@Timestamp)";
+            string commandString = "INSERT INTO ActivityLog " +
+                "([UserId],[Activity],[Timestamp]) " +
+                "VALUES(@UserId,@Activity,@Timestamp)";
 
             Microsoft.Data.SqlClient.SqlCommand command = new Microsoft.Data.SqlClient.SqlCommand(commandString, connection);
 
-            command.Parameters.AddWithValue("@UserId", userid);
+            command.Parameters.AddWithValue("@UserId", userId);
             command.Parameters.AddWithValue("@Activity", activity);
             command.Parameters.AddWithValue("@Timestamp", timestamp);
 
             command.ExecuteNonQuery();
+
+            connection.Close();
+
         }
     }
 }

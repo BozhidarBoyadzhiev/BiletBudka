@@ -1,9 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using TransportProject.DAL.Models;
+﻿using TransportProject.DAL.Models;
 using TransportProject.DAL.Repositories;
 
 namespace TransportProject.BLL.Services
@@ -13,6 +8,7 @@ namespace TransportProject.BLL.Services
         private static BoughtTicketService instance = null;
         private static BoughtTicketRepository repositoryInstance = BoughtTicketRepository.GetInstance();
 
+        // Singleton pattern to ensure only one instance of BoughtTicketService
         public static BoughtTicketService GetInstance()
         {
             if (instance == null)
@@ -25,27 +21,30 @@ namespace TransportProject.BLL.Services
 
         private BoughtTicketService()
         {
-
         }
 
-        public List<BoughtTicket> GetAllTicketsByUserId(int id)
+        // Retrieve all tickets by user ID
+        public List<BoughtTicket> GetAllTicketsByUserId(int userId)
         {
-            return repositoryInstance.GetAllTicketsByUserId(id);
+            return repositoryInstance.GetAllTicketsByUserId(userId);
         }
 
-        public void CreateReservedTicket(int userid, int ticketid)
+        // Create a reserved ticket
+        public void CreateReservedTicket(int userId, int ticketId)
         {
-            repositoryInstance.AddTicket(userid, ticketid);
+            repositoryInstance.AddTicket(userId, ticketId);
         }
 
-        public void DeleteReservedTicket(int userid, int ticketid)
+        // Delete a reserved ticket
+        public void DeleteReservedTicket(int userId, int ticketId)
         {
-            repositoryInstance.DeleteTicket(userid, ticketid);
+            repositoryInstance.DeleteTicket(userId, ticketId);
         }
 
-        public void DeleteAllTicketsByTicketId(int ticketid)
+        // Delete all tickets by ticket ID
+        public void DeleteAllTicketsByTicketId(int ticketId)
         {
-            repositoryInstance.DeleteAllTicketsByTicketId(ticketid);
+            repositoryInstance.DeleteAllTicketsByTicketId(ticketId);
         }
     }
 }

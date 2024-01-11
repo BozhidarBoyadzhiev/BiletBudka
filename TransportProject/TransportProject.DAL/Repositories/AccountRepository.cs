@@ -20,9 +20,9 @@ namespace TransportProject.DAL.Repositories
 
         private AccountRepository() { }
 
+        // Convert input string to MD5 hash
         public string ConvertToMD5(string input)
         {
-            // Use input string to calculate MD5 hash
             using (System.Security.Cryptography.MD5 md5 = System.Security.Cryptography.MD5.Create())
             {
                 byte[] inputBytes = System.Text.Encoding.ASCII.GetBytes(input);
@@ -32,22 +32,25 @@ namespace TransportProject.DAL.Repositories
             }
         }
 
+        // Map SqlDataReader to Account object
         public Account MapToAccount(SqlDataReader reader)
         {
-            Account account = new Account();
-
-            account.Id = reader.GetInt32(0);
-            account.UserName = reader.GetString(1);
-            account.Password = reader.GetString(2);
-            account.UserLevel = reader.GetString(3);
-            account.Deleted = reader.GetBoolean(4);
+            Account account = new Account
+            {
+                Id = reader.GetInt32(0),
+                UserName = reader.GetString(1),
+                Password = reader.GetString(2),
+                UserLevel = reader.GetString(3),
+                Deleted = reader.GetBoolean(4)
+            };
 
             return account;
         }
 
+        // Retrieve all accounts
         public List<Account> GetAccounts()
         {
-            List<Account> account = new List<Account>();
+            List<Account> accounts = new List<Account>();
 
             string commandString = $"SELECT * FROM Users";
 
@@ -60,46 +63,52 @@ namespace TransportProject.DAL.Repositories
                 {
                     while (reader.Read())
                     {
-                        account.Add(MapToAccount(reader));
+                        accounts.Add(MapToAccount(reader));
                     }
                 }
             }
 
-            return account;
+            return accounts;
         }
+
+        // Retrieve accounts by username
         public List<Account> GetAccountByName(string username)
         {
-            List<Account> account = new List<Account>();
+            List<Account> accounts = new List<Account>();
 
-            string commandString = $"SELECT * FROM Users WHERE [UserName]='{username}'";
+            string commandString = $"SELECT * FROM Users WHERE [UserName]=@Username";
 
             using (Microsoft.Data.SqlClient.SqlConnection connection = DBConnection.GetInstance())
             {
                 connection.Open();
 
                 using (SqlCommand command = new SqlCommand(commandString, connection))
-                using (SqlDataReader reader = command.ExecuteReader())
                 {
-                    while (reader.Read())
+                    command.Parameters.AddWithValue("@Username", username);
+
+                    using (SqlDataReader reader = command.ExecuteReader())
                     {
-                        account.Add(MapToAccount(reader));
+                        while (reader.Read())
+                        {
+                            accounts.Add(MapToAccount(reader));
+                        }
                     }
                 }
             }
 
-            return account;
+            return accounts;
         }
 
+        // Add a new account
         public void AddAccount(string username, string password)
         {
             Microsoft.Data.SqlClient.SqlConnection connection = DBConnection.GetInstance();
 
             connection.Open();
 
-            string commandString = $"INSERT INTO Users ([UserName],[Password]) VALUES(@UserName,@Password)";
+            string commandString = "INSERT INTO Users (UserName, Password) VALUES (@UserName, @Password)";
 
             Microsoft.Data.SqlClient.SqlCommand command = new Microsoft.Data.SqlClient.SqlCommand(commandString, connection);
-
 
             string hashedPassword = ConvertToMD5(password);
 
@@ -109,17 +118,17 @@ namespace TransportProject.DAL.Repositories
             command.ExecuteNonQuery();
         }
 
+        // Update an existing account
         public void UpdateAccount(int id, string username, string password, string userlevel = "user", bool deleted = false)
         {
             Microsoft.Data.SqlClient.SqlConnection connection = DBConnection.GetInstance();
 
-            string commandString = "UPDATE [Users] SET " +
-                "[UserName] = @UserName, " +
-                "[Password] = @Password, " +
-                "[UserLevel] = @UserLevel, " +
-                "[Deleted] = @Deleted " +
-                "WHERE [UserId] = @UserId";
-
+            string commandString = "UPDATE Users SET " +
+                "UserName = @UserName, " +
+                "Password = @Password, " +
+                "UserLevel = @UserLevel, " +
+                "Deleted = @Deleted " +
+                "WHERE UserId = @UserId";
 
             connection.Open();
 
@@ -138,42 +147,40 @@ namespace TransportProject.DAL.Repositories
             connection.Close();
         }
 
+        // Soft delete an account
         public void DeleteAccount(string username)
         {
             Microsoft.Data.SqlClient.SqlConnection connection = DBConnection.GetInstance();
 
-            string commandString = "UPDATE [Users] SET " +
-                "[Deleted] = @Deleted " +
-                "WHERE [UserName] = @Username";
-
+            string commandString = "UPDATE Users SET " +
+                "Deleted = 1 " +
+                "WHERE UserName = @Username";
 
             connection.Open();
 
             Microsoft.Data.SqlClient.SqlCommand command = new Microsoft.Data.SqlClient.SqlCommand(commandString, connection);
 
-            command.Parameters.AddWithValue("@Deleted", 1);
-            command.Parameters.AddWithValue("@UserName", username);
+            command.Parameters.AddWithValue("@Username", username);
 
             command.ExecuteNonQuery();
 
             connection.Close();
         }
 
+        // Reinstate a deleted account
         public void ReinstateAccount(string username)
         {
             Microsoft.Data.SqlClient.SqlConnection connection = DBConnection.GetInstance();
 
-            string commandString = "UPDATE [Users] SET " +
-                "[Deleted] = @Deleted " +
-                "WHERE [UserName] = @Username";
-
+            string commandString = "UPDATE Users SET " +
+                "Deleted = 0 " +
+                "WHERE UserName = @Username";
 
             connection.Open();
 
             Microsoft.Data.SqlClient.SqlCommand command = new Microsoft.Data.SqlClient.SqlCommand(commandString, connection);
 
-            command.Parameters.AddWithValue("@Deleted", 0);
-            command.Parameters.AddWithValue("@UserName", username);
+            command.Parameters.AddWithValue("@Username", username);
 
             command.ExecuteNonQuery();
 
@@ -182,7 +189,6 @@ namespace TransportProject.DAL.Repositories
 
         static void Main(string[] args)
         {
-
         }
     }
 }

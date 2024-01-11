@@ -1,19 +1,15 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using TransportProject.PL.Controllers;
-using TransportProject.DAL.Models;
+﻿using TransportProject.PL.Controllers;
 
 namespace TransportProject.PL.Views
 {
     public class ProfileMenu
     {
+        // Display the user's profile menu
         public static void GetProfileMenu(string error = "")
         {
             BoughtTicketController btInstance = BoughtTicketController.GetInstance();
 
+            // If there's no error, browse the bought tickets
             if (error == "")
             {
                 btInstance.BrowseTickets();
@@ -23,6 +19,7 @@ namespace TransportProject.PL.Views
             Console.WriteLine(error);
             Console.ForegroundColor = ConsoleColor.White;
 
+            // Wait for a key press, clear the console, display the main menu navigation bar, and handle the menu option
             ConsoleKeyInfo keyInfo = Console.ReadKey(true);
             Console.Clear();
             MainMenu.NavBar();

@@ -1,11 +1,8 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using TransportProject.BLL.Services;
-using TransportProject.PL.Views;
 using TransportProject.DAL.Models;
+using TransportProject.PL.Views;
 
 namespace TransportProject.PL.Controllers
 {
@@ -31,12 +28,14 @@ namespace TransportProject.PL.Controllers
 
         private ManageTicketsController() { }
 
+        // Show the manage tickets menu
         public void ShowManageTickets()
         {
             ManageTicketsMenu.GetManageTickets();
         }
 
-        public void BrowseTickets(List<Ticket> ticket, string message = "To update ticket's information press \"Enter\"\nTo delete user press \"Backspace\" \nPress \"Escape\" to go back")
+        // Browse through and manage tickets
+        public void BrowseTickets(List<Ticket> tickets, string message = "To update ticket's information press \"Enter\"\nTo delete user press \"Backspace\" \nPress \"Escape\" to go back")
         {
             AccountController acInstance = AccountController.GetInstance();
 
@@ -44,7 +43,7 @@ namespace TransportProject.PL.Controllers
             do
             {
                 Console.Clear(); // Clear only the ticket section, not the entire console
-                DisplayTickets(selectedIndex, ticket, message);
+                DisplayTickets(selectedIndex, tickets, message);
 
                 key = Console.ReadKey(true).Key;
 
@@ -55,80 +54,37 @@ namespace TransportProject.PL.Controllers
                         scroll -= 8;
                         break;
                     case ConsoleKey.DownArrow:
-                        selectedIndex = Math.Min(ticket.Count - 1, selectedIndex + 1);
-
+                        selectedIndex = Math.Min(tickets.Count - 1, selectedIndex + 1);
                         scroll += 8;
                         break;
                     case ConsoleKey.Backspace:
                         Console.Clear();
 
-                        if (ticket[selectedIndex].Passed == true)
+                        if (tickets[selectedIndex].Passed)
                         {
-                            BrowseTickets(ticket, "You cannot delete a ticket when it's already deleted");
+                            BrowseTickets(tickets, "You cannot delete a ticket when it's already deleted");
                         }
 
-                        Console.Write("Are you sure you want to delete your account? \nIf you want to delete your account press 'y' \nIf you want to cancel the deletion press any button\n");
+                        Console.Write("Are you sure you want to delete this ticket? \nIf you want to delete the ticket press 'y' \nIf you want to cancel the deletion press any button\n");
 
                         ConsoleKey confirmKey = Console.ReadKey(true).Key;
 
                         if (confirmKey == ConsoleKey.Y)
                         {
-                            aLogInstance.CreateActivity(LogInMenu.userId, "Admin has deleted a ticket with id: " + ticket[selectedIndex].Id);
-                            serviceController.DeleteTicket(ticket[selectedIndex].Id);
-                            btController.DeleteAllTicketsByTicketId(ticket[selectedIndex].Id);
+                            aLogInstance.CreateActivity(LogInMenu.userId, "Admin has deleted a ticket with id: " + tickets[selectedIndex].Id);
+                            serviceController.DeleteTicket(tickets[selectedIndex].Id);
+                            btController.DeleteAllTicketsByTicketId(tickets[selectedIndex].Id);
                         }
                         else
                         {
-                            BrowseTickets(ticket, "Deletion canceled.");
+                            BrowseTickets(tickets, "Deletion canceled.");
                         }
 
                         ShowManageTickets();
                         scroll = 0;
                         break;
                     case ConsoleKey.Enter:
-                        Console.Clear();
-                        string vehicle = accountController.GetUserInput("Please enter the new type of transport: ");
-
-                        if (vehicle == null)
-                            return; // If Escaped, return to the main menu
-
-                        string depPlace = accountController.GetUserInput("Please enter the new departure place: ");
-
-                        if (depPlace == null)
-                            return; // If Escaped, return to the main menu
-
-                        string arrivPlace = accountController.GetUserInput("Please enter the new arrival place: ");
-
-                        if (arrivPlace == null)
-                            return; // If Escaped, return to the main menu
-
-                        string price = accountController.GetUserInput("Please enter the new price: ");
-
-                        if (price == null)
-                            return; // If Escaped, return to the main menu
-
-                        if (accountController.IsEmpty(vehicle, depPlace) == true && accountController.IsEmpty(arrivPlace, price))
-                            BrowseTickets(ticket, "All inputs are required");
-
-                        string confirm = accountController.GetUserInput("Enter your password to confirm or type \"cancel\": ", isPassword: true);
-
-                        if (confirm == null)
-                            return; // If Escaped, return to the main menu
-
-                        if (confirm != "cancel" && accountController.VerifyPassword(LogInMenu.userName, confirm))
-                        {
-                            ticket[selectedIndex].TypeOfVehicle = vehicle;
-                            ticket[selectedIndex].DeparturePlace = depPlace;
-                            ticket[selectedIndex].ArrivalPlace = arrivPlace;
-                            ticket[selectedIndex].TicketPrice = Convert.ToDouble(price);
-
-                            aLogInstance.CreateActivity(LogInMenu.userId, "Admin has updated an ticket with id: " + ticket[selectedIndex].Id);
-                            serviceController.UpdateTicket(ticket[selectedIndex].Id, vehicle, depPlace, arrivPlace, Convert.ToDouble(price), ticket[selectedIndex].DepartureDate, ticket[selectedIndex].ArrivalDate);
-                            BrowseTickets(ticket);
-                        }
-                        else
-                            BrowseTickets(ticket, "Wrong password or you canceled the update process.");
-
+                        UpdateTicketInfo(tickets);
                         break;
 
                     case ConsoleKey.Escape:
@@ -138,15 +94,16 @@ namespace TransportProject.PL.Controllers
             } while (key != ConsoleKey.Escape);
         }
 
-        private void DisplayTickets(int selectedIdx, List<Ticket> ticket, string message = "To update ticket's information press \"Enter\"\nTo delete user press \"Backspace\" \nPress \"Escape\" to go back")
+        // Display ticket information
+        private void DisplayTickets(int selectedIdx, List<Ticket> tickets, string message = "To update ticket's information press \"Enter\"\nTo delete user press \"Backspace\" \nPress \"Escape\" to go back")
         {
             Console.WriteLine(message);
 
-            int visibleTicketCount = Math.Min(Console.WindowHeight - 5, ticket.Count);
+            int visibleTicketCount = Math.Min(Console.WindowHeight - 5, tickets.Count);
             int halfVisibleCount = visibleTicketCount / 2;
 
             int startIdx = Math.Max(0, selectedIdx - halfVisibleCount);
-            int endIdx = Math.Min(startIdx + visibleTicketCount, ticket.Count);
+            int endIdx = Math.Min(startIdx + visibleTicketCount, tickets.Count);
 
             for (int i = startIdx; i < endIdx; i++)
             {
@@ -159,11 +116,60 @@ namespace TransportProject.PL.Controllers
                     Console.ForegroundColor = ConsoleColor.White;
                 }
 
-                DisplayTicketInfo(ticket[i]);
+                DisplayTicketInfo(tickets[i]);
                 Console.ForegroundColor = ConsoleColor.White;
             }
 
             Console.SetCursorPosition(0, scroll);
+        }
+
+        // Update ticket information
+        private void UpdateTicketInfo(List<Ticket> tickets)
+        {
+            Console.Clear();
+            string vehicle = accountController.GetUserInput("Please enter the new type of transport: ");
+
+            if (vehicle == null)
+                return; // If Escaped, return to the main menu
+
+            string depPlace = accountController.GetUserInput("Please enter the new departure place: ");
+
+            if (depPlace == null)
+                return; // If Escaped, return to the main menu
+
+            string arrivPlace = accountController.GetUserInput("Please enter the new arrival place: ");
+
+            if (arrivPlace == null)
+                return; // If Escaped, return to the main menu
+
+            string price = accountController.GetUserInput("Please enter the new price: ");
+
+            if (price == null)
+                return; // If Escaped, return to the main menu
+
+            if (accountController.IsEmpty(vehicle, depPlace) && accountController.IsEmpty(arrivPlace, price))
+                BrowseTickets(tickets, "All inputs are required");
+
+            string confirm = accountController.GetUserInput("Enter your password to confirm or type \"cancel\": ", isPassword: true);
+
+            if (confirm == null)
+                return; // If Escaped, return to the main menu
+
+            if (confirm != "cancel" && accountController.VerifyPassword(LogInMenu.userName, confirm))
+            {
+                tickets[selectedIndex].TypeOfVehicle = vehicle;
+                tickets[selectedIndex].DeparturePlace = depPlace;
+                tickets[selectedIndex].ArrivalPlace = arrivPlace;
+                tickets[selectedIndex].TicketPrice = Convert.ToDouble(price);
+
+                aLogInstance.CreateActivity(LogInMenu.userId, "Admin has updated a ticket with id: " + tickets[selectedIndex].Id);
+                serviceController.UpdateTicket(tickets[selectedIndex].Id, vehicle, depPlace, arrivPlace, Convert.ToDouble(price), tickets[selectedIndex].DepartureDate, tickets[selectedIndex].ArrivalDate);
+                BrowseTickets(tickets);
+            }
+            else
+            {
+                BrowseTickets(tickets, "Wrong password or you canceled the update process.");
+            }
         }
 
         public void DisplayTicketInfo(Ticket ticket)

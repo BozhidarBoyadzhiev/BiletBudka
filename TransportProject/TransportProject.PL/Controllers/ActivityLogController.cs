@@ -1,9 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Data.SqlTypes;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using System.Data.SqlTypes;
 using TransportProject.BLL.Services;
 using TransportProject.DAL.Models;
 using TransportProject.PL.Views;
@@ -29,31 +24,36 @@ namespace TransportProject.PL.Controllers
 
         private ActivityLogController() { }
 
+        // Show activity logs menu
         public void ShowActivityLogs()
         {
             ActivityLogMenu.GetActivityLog();
         }
 
+        // Get all activity logs
         public List<ActivityLog> GetActivityLogs()
         {
             return serviceInstance.GetActivityLogs();
         }
 
-        public void CreateActivity(int userid, string activity)
+        // Create a new activity log
+        public void CreateActivity(int userId, string activity)
         {
             DateTime currentDateTime = DateTime.Now;
             SqlDateTime timestamp = (SqlDateTime)currentDateTime;
-            serviceInstance.CreateActivity(userid, activity, timestamp);
+            serviceInstance.CreateActivity(userId, activity, timestamp);
         }
 
-        public void DisplayActivityInfo(ActivityLog activitylog, string username)
+        // Display activity information
+        public void DisplayActivityInfo(ActivityLog activityLog, string username)
         {
-            Console.WriteLine($"║ {activitylog.LogId,-10} ║ {username,-15} ║ {activitylog.Activity,-45} ║ {activitylog.Timestamp,-23:yyyy-MM-dd} ║");
+            Console.WriteLine($"║ {activityLog.LogId,-10} ║ {username,-15} ║ {activityLog.Activity,-45} ║ {activityLog.Timestamp,-23:yyyy-MM-dd} ║");
         }
 
+        // Display the entire activity log
         public void DisplayActivityLog()
         {
-            List<ActivityLog> activitylogs = GetActivityLogs();
+            List<ActivityLog> activityLogs = GetActivityLogs();
             AccountController aController = AccountController.GetInstance();
             List<Account> accounts = aController.GetAccounts();
 
@@ -63,18 +63,17 @@ namespace TransportProject.PL.Controllers
             const string activityHeader = "Activity";
             const string timestampHeader = "Timestamp";
 
-
             // Print table headers
             Console.WriteLine($"╔{new string('═', 12)}╦{new string('═', 17)}╦{new string('═', 47)}╦{new string('═', 25)}╗");
             Console.WriteLine($"║ {logIdHeader,-10} ║ {usernameHeader,-15} ║ {activityHeader,-45} ║ {timestampHeader,-23} ║");
             Console.WriteLine($"╠{new string('═', 12)}╬{new string('═', 17)}╬{new string('═', 47)}╬{new string('═', 25)}╣");
 
-            foreach (var activitylog in activitylogs)
+            foreach (var activityLog in activityLogs)
             {
                 foreach (var account in accounts)
                 {
-                    if (activitylog.UserId == account.Id)
-                        DisplayActivityInfo(activitylog, account.UserName);
+                    if (activityLog.UserId == account.Id)
+                        DisplayActivityInfo(activityLog, account.UserName);
                 }
             }
 
@@ -82,6 +81,5 @@ namespace TransportProject.PL.Controllers
             Console.WriteLine($"╚{new string('═', 12)}╩{new string('═', 17)}╩{new string('═', 47)}╩{new string('═', 25)}╝");
             Console.SetCursorPosition(0, 0);
         }
-
     }
 }

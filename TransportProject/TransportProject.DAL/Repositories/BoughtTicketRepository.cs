@@ -20,22 +20,25 @@ namespace TransportProject.DAL.Repositories
 
         private BoughtTicketRepository() { }
 
-        public BoughtTicket MapToTicket(SqlDataReader reader)
+        // Map SqlDataReader to BoughtTicket object
+        public BoughtTicket MapToBoughtTicket(SqlDataReader reader)
         {
-            BoughtTicket ticket = new BoughtTicket();
-
-            ticket.UserId = reader.GetInt32(0);
-            ticket.TicketId = reader.GetInt32(1);
-            ticket.Passed = reader.GetBoolean(2);
+            BoughtTicket ticket = new BoughtTicket
+            {
+                UserId = reader.GetInt32(0),
+                TicketId = reader.GetInt32(1),
+                Passed = reader.GetBoolean(2)
+            };
 
             return ticket;
         }
 
-        public List<BoughtTicket> GetAllTicketsByUserId(int id)
+        // Retrieve all tickets by user ID
+        public List<BoughtTicket> GetAllTicketsByUserId(int userId)
         {
             List<BoughtTicket> tickets = new List<BoughtTicket>();
 
-            string commandString = $"SELECT * FROM ReservedTickets WHERE UserId = {id}";
+            string commandString = $"SELECT * FROM ReservedTickets WHERE UserId = {userId}";
 
             using (Microsoft.Data.SqlClient.SqlConnection connection = DBConnection.GetInstance())
             {
@@ -46,7 +49,7 @@ namespace TransportProject.DAL.Repositories
                 {
                     while (reader.Read())
                     {
-                        tickets.Add(MapToTicket(reader));
+                        tickets.Add(MapToBoughtTicket(reader));
                     }
                 }
             }
@@ -54,62 +57,64 @@ namespace TransportProject.DAL.Repositories
             return tickets;
         }
 
-        public void AddTicket(int userid, int ticketid)
+        // Add a new ticket
+        public void AddTicket(int userId, int ticketId)
         {
             Microsoft.Data.SqlClient.SqlConnection connection = DBConnection.GetInstance();
 
             connection.Open();
 
-            string commandString = $"INSERT INTO ReservedTickets " +
-                $"([UserId],[TicketId]) " +
-                $"VALUES(@UserId,@TicketId)";
+            string commandString = "INSERT INTO ReservedTickets " +
+                "([UserId],[TicketId]) " +
+                "VALUES(@UserId,@TicketId)";
 
             Microsoft.Data.SqlClient.SqlCommand command = new Microsoft.Data.SqlClient.SqlCommand(commandString, connection);
 
-            command.Parameters.AddWithValue("@UserId", userid);
-            command.Parameters.AddWithValue("@TicketId", ticketid);
-
-            command.ExecuteNonQuery();
-        }
-
-
-        public void DeleteTicket(int userid, int ticketid)
-        {
-            Microsoft.Data.SqlClient.SqlConnection connection = DBConnection.GetInstance();
-
-            string commandString = "UPDATE [ReservedTickets] SET " +
-                "[Passed] = @Passed " +
-                "WHERE [UserId] = @UserId AND [Ticketid] = @TicketId";
-
-
-            connection.Open();
-
-            Microsoft.Data.SqlClient.SqlCommand command = new Microsoft.Data.SqlClient.SqlCommand(commandString, connection);
-
-            command.Parameters.AddWithValue("@Passed", 1);
-            command.Parameters.AddWithValue("@UserId", userid);
-            command.Parameters.AddWithValue("@TicketId", ticketid);
+            command.Parameters.AddWithValue("@UserId", userId);
+            command.Parameters.AddWithValue("@TicketId", ticketId);
 
             command.ExecuteNonQuery();
 
             connection.Close();
         }
 
-        public void DeleteAllTicketsByTicketId(int ticketid)
+        // Mark a ticket as passed
+        public void DeleteTicket(int userId, int ticketId)
         {
             Microsoft.Data.SqlClient.SqlConnection connection = DBConnection.GetInstance();
 
             string commandString = "UPDATE [ReservedTickets] SET " +
                 "[Passed] = @Passed " +
-                "WHERE [Ticketid] = @TicketId";
-
+                "WHERE [UserId] = @UserId AND [TicketId] = @TicketId";
 
             connection.Open();
 
             Microsoft.Data.SqlClient.SqlCommand command = new Microsoft.Data.SqlClient.SqlCommand(commandString, connection);
 
             command.Parameters.AddWithValue("@Passed", 1);
-            command.Parameters.AddWithValue("@TicketId", ticketid);
+            command.Parameters.AddWithValue("@UserId", userId);
+            command.Parameters.AddWithValue("@TicketId", ticketId);
+
+            command.ExecuteNonQuery();
+
+            connection.Close();
+        }
+
+        // Mark all tickets with a specific ID as passed
+        public void DeleteAllTicketsByTicketId(int ticketId)
+        {
+            Microsoft.Data.SqlClient.SqlConnection connection = DBConnection.GetInstance();
+
+            string commandString = "UPDATE [ReservedTickets] SET " +
+                "[Passed] = @Passed " +
+                "WHERE [TicketId] = @TicketId";
+
+            connection.Open();
+
+            Microsoft.Data.SqlClient.SqlCommand command = new Microsoft.Data.SqlClient.SqlCommand(commandString, connection);
+
+            command.Parameters.AddWithValue("@Passed", 1);
+            command.Parameters.AddWithValue("@TicketId", ticketId);
 
             command.ExecuteNonQuery();
 

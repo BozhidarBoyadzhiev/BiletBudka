@@ -1,9 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using TransportProject.PL.Controllers;
+﻿using TransportProject.PL.Controllers;
 
 namespace TransportProject.PL.Views
 {
@@ -12,15 +7,12 @@ namespace TransportProject.PL.Views
         public static void NavBar(string title = "BiletBudka")
         {
             Console.ForegroundColor = ConsoleColor.White;
-            int titleLength = title.Length;
-            if (LogInMenu.userSession && LogInMenu.userType != "user") titleLength = $"Welcome to Admin Panel".Length;
-            else if (LogInMenu.userSession) titleLength = $"Welcome {LogInMenu.userName} to BiletBudka".Length;
-            
+            int titleLength = GetTitleLength(title);
 
-            int totalLength = 121; // Total length of the menu box
+            int totalLength = 121;
 
-            int spacesBefore = (totalLength - titleLength - 38) / 2; // Calculate spaces before title
-            int spacesAfter = totalLength - titleLength - 38 - spacesBefore; // Calculate spaces after title
+            int spacesBefore = (totalLength - titleLength - 38) / 2;
+            int spacesAfter = totalLength - titleLength - 38 - spacesBefore;
 
             string spaces = new string(' ', spacesBefore);
 
@@ -49,50 +41,90 @@ namespace TransportProject.PL.Views
             switch (option)
             {
                 case '1':
-                    if (LogInMenu.userSession && LogInMenu.userType != "user")
-                        accountInstance.ShowManageAccounts();
-                    else if (LogInMenu.userSession) ticketInstance.ShowProfileMenu();
-                    else accountInstance.ShowSignUpMenu();
+                    HandleOptionOne(accountInstance, ticketInstance, mTicketsInstance);
                     break;
+
                 case '2':
-                    if (LogInMenu.userSession && LogInMenu.userType != "user")
-                        mTicketsInstance.ShowManageTickets();
-                    else if (LogInMenu.userSession)
-                    {
-                        Console.Write("Are you sure you want to delete your account? \nIf you want to delete your account press 'y' \nIf you want to cancel the deletion press any button\n");
-                        ConsoleKeyInfo confirmation = Console.ReadKey(true);
-
-                        if (confirmation.Key == ConsoleKey.Y)
-                        {
-                            aLogInstance.CreateActivity(LogInMenu.userId, "User has deleted his account.");
-                            accountInstance.DeleteAccount(LogInMenu.userName);
-                            LogInMenu.userSession = false;
-                            LogInMenu.userName = "";
-                        }
-
-                        ShowMainMenu();
-                    }
-                    else accountInstance.ShowLoginMenu();
+                    HandleOptionTwo(accountInstance, ticketInstance, mTicketsInstance, aLogInstance);
                     break;
+
                 case '3':
-                    if (LogInMenu.userSession && LogInMenu.userType != "user")
-                        aLogInstance.ShowActivityLogs();
-                    else
-                        ticketInstance.ShowBrowseMenu();
+                    HandleOptionThree(accountInstance, ticketInstance, aLogInstance);
                     break;
+
                 case '4':
-                    if (LogInMenu.userSession)
-                    {
-                        aLogInstance.CreateActivity(LogInMenu.userId, "User has logged out");
-                        LogInMenu.userSession = false;
-                        ShowMainMenu();
-                    }
-                    System.Environment.Exit(0);
+                    HandleLogOut(aLogInstance);
                     break;
+
                 default:
                     ShowMainMenu();
                     break;
             }
+        }
+
+        private static void HandleOptionOne(AccountController accountInstance, TicketController ticketInstance, ManageTicketsController mTicketsInstance)
+        {
+            if (LogInMenu.userSession && LogInMenu.userType != "user")
+                accountInstance.ShowManageAccounts();
+            else if (LogInMenu.userSession)
+                ticketInstance.ShowProfileMenu();
+            else
+                accountInstance.ShowSignUpMenu();
+        }
+
+        private static void HandleOptionTwo(AccountController accountInstance, TicketController ticketInstance, ManageTicketsController mTicketsInstance, ActivityLogController aLogInstance)
+        {
+            if (LogInMenu.userSession && LogInMenu.userType != "user")
+                mTicketsInstance.ShowManageTickets();
+            else if (LogInMenu.userSession)
+                HandleAccountDeletion(accountInstance, aLogInstance);
+            else
+                accountInstance.ShowLoginMenu();
+        }
+
+        private static void HandleOptionThree(AccountController accountInstance, TicketController ticketInstance, ActivityLogController aLogInstance)
+        {
+            if (LogInMenu.userSession && LogInMenu.userType != "user")
+                aLogInstance.ShowActivityLogs();
+            else
+                ticketInstance.ShowBrowseMenu();
+        }
+
+        private static void HandleAccountDeletion(AccountController accountInstance, ActivityLogController aLogInstance)
+        {
+            Console.Write("Are you sure you want to delete your account? \nIf you want to delete your account, press 'y' \nIf you want to cancel the deletion, press any button\n");
+            ConsoleKeyInfo confirmation = Console.ReadKey(true);
+
+            if (confirmation.Key == ConsoleKey.Y)
+            {
+                aLogInstance.CreateActivity(LogInMenu.userId, "User has deleted his account.");
+                accountInstance.DeleteAccount(LogInMenu.userName);
+                LogInMenu.userSession = false;
+                LogInMenu.userName = "";
+            }
+
+            ShowMainMenu();
+        }
+
+        private static void HandleLogOut(ActivityLogController aLogInstance)
+        {
+            if (LogInMenu.userSession)
+            {
+                aLogInstance.CreateActivity(LogInMenu.userId, "User has logged out");
+                LogInMenu.userSession = false;
+                ShowMainMenu();
+            }
+            Environment.Exit(0);
+        }
+
+        private static int GetTitleLength(string title)
+        {
+            if (LogInMenu.userSession && LogInMenu.userType != "user")
+                return "Welcome to Admin Panel".Length;
+            else if (LogInMenu.userSession)
+                return $"Welcome {LogInMenu.userName} to BiletBudka".Length;
+
+            return title.Length;
         }
 
         public static void ShowMainMenu(string title = "BiletBudka")
@@ -102,9 +134,7 @@ namespace TransportProject.PL.Views
 
             if (title == "BiletBudka")
             {
-                
                 ConsoleKeyInfo keyInfo = Console.ReadKey(true);
-
                 HandleMenuOption(keyInfo.KeyChar);
             }
         }

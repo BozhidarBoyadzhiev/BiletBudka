@@ -1,12 +1,6 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using TransportProject.BLL.Services;
-using TransportProject.PL.Views;
+﻿using TransportProject.BLL.Services;
 using TransportProject.DAL.Models;
-
+using TransportProject.PL.Views;
 
 namespace TransportProject.PL.Controllers
 {
@@ -31,6 +25,7 @@ namespace TransportProject.PL.Controllers
 
         private BoughtTicketController() { }
 
+        // Get all tickets associated with the current user
         public List<Ticket> GetAllTickets()
         {
             AccountController acInstance = AccountController.GetInstance();
@@ -39,15 +34,13 @@ namespace TransportProject.PL.Controllers
 
             List<Account> accounts = acInstance.GetAccountByName(LogInMenu.userName);
             List<Ticket> allTickets = new List<Ticket>();
-
             bool isThereAnyTicket = false;
 
- 
             List<BoughtTicket> boughtTickets = btInstance.GetTicketsByUserId(LogInMenu.userId);
 
             foreach (var boughtTicket in boughtTickets)
             {
-                if (boughtTicket.Passed == false)
+                if (!boughtTicket.Passed)
                 {
                     List<Ticket> ticketsForId = tcInstance.GetTicketById(boughtTicket.TicketId);
 
@@ -68,8 +61,7 @@ namespace TransportProject.PL.Controllers
             return allTickets;
         }
 
-
-
+        // Display reserved tickets and provide options to delete
         private void DisplayTickets(int selectedIdx, List<Ticket> tickets)
         {
             Console.ForegroundColor = ConsoleColor.White;
@@ -98,6 +90,7 @@ namespace TransportProject.PL.Controllers
             Console.SetCursorPosition(0, scroll);
         }
 
+        // Browse through reserved tickets
         public void BrowseTickets()
         {
             AccountController acInstance = AccountController.GetInstance();
@@ -121,7 +114,6 @@ namespace TransportProject.PL.Controllers
                         break;
                     case ConsoleKey.DownArrow:
                         selectedIndex = Math.Min(tickets.Count - 1, selectedIndex + 1);
-
                         scroll += 8;
                         break;
                     case ConsoleKey.Enter:
@@ -136,23 +128,28 @@ namespace TransportProject.PL.Controllers
             } while (key != ConsoleKey.Escape);
         }
 
-        public void DeleteAllTicketsByTicketId(int ticketid)
+        // Delete all reserved tickets for a specific ticket ID
+        public void DeleteAllTicketsByTicketId(int ticketId)
         {
-            serviceInstance.DeleteAllTicketsByTicketId(ticketid);
+            serviceInstance.DeleteAllTicketsByTicketId(ticketId);
         }
 
-        public void CreateReservedTicket(int userid, int ticketid)
+        // Create a new reserved ticket
+        public void CreateReservedTicket(int userId, int ticketId)
         {
-            serviceInstance.CreateReservedTicket(userid, ticketid);
-        }
-        public void DeleteReservedTicket(int userid, int ticketid)
-        {
-            serviceInstance.DeleteReservedTicket(userid, ticketid);
+            serviceInstance.CreateReservedTicket(userId, ticketId);
         }
 
-        public List<BoughtTicket> GetTicketsByUserId(int ticketid)
+        // Delete a reserved ticket for a specific user and ticket
+        public void DeleteReservedTicket(int userId, int ticketId)
         {
-            return serviceInstance.GetAllTicketsByUserId(ticketid);
+            serviceInstance.DeleteReservedTicket(userId, ticketId);
+        }
+
+        // Get all reserved tickets for a specific user
+        public List<BoughtTicket> GetTicketsByUserId(int userId)
+        {
+            return serviceInstance.GetAllTicketsByUserId(userId);
         }
     }
 }

@@ -1,11 +1,6 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using TransportProject.BLL.Services;
-using TransportProject.PL.Views;
+﻿using TransportProject.BLL.Services;
 using TransportProject.DAL.Models;
+using TransportProject.PL.Views;
 using System.Data.SqlTypes;
 
 namespace TransportProject.PL.Controllers
@@ -30,25 +25,32 @@ namespace TransportProject.PL.Controllers
 
         private TicketController() { }
 
+        // Get ticket by ID
         public List<Ticket> GetTicketById(int id)
         {
             return serviceInstance.GetTicketById(id);
         }
+
+        // Update ticket information
         public void UpdateTicket(int id, string typeofvehicle, string depPlace, string arrivPlace, double price, SqlDateTime depTime, SqlDateTime arrivDate, bool passed = false)
         {
             serviceInstance.UpdateTicket(id, typeofvehicle, depPlace, arrivPlace, price, depTime, arrivDate, passed);
         }
 
+        // Delete a ticket
         public void DeleteTicket(int id)
         {
             serviceInstance.DeleteTicket(id);
         }
 
+        // Display tickets with optional user interaction
         private void DisplayTickets(int selectedIdx, List<Ticket> tickets)
         {
-            if (LogInMenu.userSession) Console.WriteLine("If you want to buy a ticket press \"Enter\" and make sure the green outline is at the right ticket.\nPress \"Escape\" to go back");
-            else
-                Console.WriteLine("If you want to purchase a ticket you have to login in first. If you do not have an account make a one! \nPress \"Escape\" to go back");
+            string purchaseMessage = LogInMenu.userSession
+                ? "If you want to buy a ticket press \"Enter\" and make sure the green outline is at the right ticket.\nPress \"Escape\" to go back"
+                : "If you want to purchase a ticket you have to log in first. If you do not have an account, make one! \nPress \"Escape\" to go back";
+
+            Console.WriteLine(purchaseMessage);
 
             int visibleTicketCount = Math.Min(Console.WindowHeight - 5, tickets.Count);
             int halfVisibleCount = visibleTicketCount / 2;
@@ -67,10 +69,11 @@ namespace TransportProject.PL.Controllers
                     Console.ForegroundColor = ConsoleColor.White;
                 }
 
-                if (tickets[i].Passed != true)
+                if (!tickets[i].Passed)
                     DisplayTicketInfo(tickets[i]);
             }
-            
+
+            // Adjust scroll position
             if (scroll <= 0)
                 scroll = 0;
 
@@ -83,6 +86,7 @@ namespace TransportProject.PL.Controllers
             Console.SetCursorPosition(0, scroll);
         }
 
+        // Browse tickets with user interaction
         public void BrowseTickets(List<Ticket> tickets)
         {
             AccountController acInstance = AccountController.GetInstance();
@@ -103,7 +107,6 @@ namespace TransportProject.PL.Controllers
                         break;
                     case ConsoleKey.DownArrow:
                         selectedIndex = Math.Min(tickets.Count - 1, selectedIndex + 1);
-
                         scroll += 8;
                         break;
                     case ConsoleKey.Enter:
@@ -116,16 +119,7 @@ namespace TransportProject.PL.Controllers
 
                                 List<BoughtTicket> boughtTickets = btController.GetTicketsByUserId(LogInMenu.userId);
 
-                                bool hasTicket = false;
-
-                                foreach (var bTicket in boughtTickets)
-                                {
-                                    if (bTicket.TicketId == selectedTicket.Id)
-                                    {
-                                        hasTicket = true;
-                                        break;
-                                    }
-                                }
+                                bool hasTicket = boughtTickets.Exists(bTicket => bTicket.TicketId == selectedTicket.Id);
 
                                 if (hasTicket)
                                 {
@@ -133,7 +127,7 @@ namespace TransportProject.PL.Controllers
                                 }
                                 else
                                 {
-                                    aLogInstance.CreateActivity(LogInMenu.userId, "User has added a ticket with id: " + tickets[selectedIndex].Id);
+                                    aLogInstance.CreateActivity(LogInMenu.userId, "User has added a ticket with id: " + selectedTicket.Id);
                                     btController.CreateReservedTicket(LogInMenu.userId, selectedTicket.Id);
                                     acInstance.ShowMainMenu();
                                 }
@@ -160,26 +154,30 @@ namespace TransportProject.PL.Controllers
             Console.WriteLine("╚═════════════════════════════════════════════╝");
         }
 
+        // Display all tickets
         public void DisplayAllTickets()
         {
             List<Ticket> tickets = serviceInstance.GetAllTickets();
 
             foreach (Ticket ticket in tickets)
             {
-                 DisplayTicketInfo(ticket);
+                DisplayTicketInfo(ticket);
             }
         }
 
+        // Get all tickets
         public List<Ticket> GetAllTickets()
         {
             return serviceInstance.GetAllTickets();
         }
 
+        // Show profile menu
         public void ShowProfileMenu()
         {
             ProfileMenu.GetProfileMenu();
         }
 
+        // Show browse menu
         public void ShowBrowseMenu()
         {
             BrowseMenu.GetBrowseMenu();

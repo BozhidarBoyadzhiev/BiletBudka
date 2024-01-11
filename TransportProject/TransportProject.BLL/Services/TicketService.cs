@@ -1,9 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Data.SqlTypes;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using System.Data.SqlTypes;
 using TransportProject.DAL.Models;
 using TransportProject.DAL.Repositories;
 
@@ -14,6 +9,7 @@ namespace TransportProject.BLL.Services
         private static TicketService instance = null;
         private static TicketRepository repositoryInstance = TicketRepository.GetInstance();
 
+        // Singleton pattern to ensure only one instance of TicketService
         public static TicketService GetInstance()
         {
             if (instance == null)
@@ -26,33 +22,36 @@ namespace TransportProject.BLL.Services
 
         private TicketService()
         {
-
         }
 
+        // Retrieve all tickets
         public List<Ticket> GetAllTickets()
         {
             return repositoryInstance.GetAllTickets();
-        }        
-        
+        }
+
+        // Retrieve ticket by ID
         public List<Ticket> GetTicketById(int id)
         {
             return repositoryInstance.GetTicketById(id);
         }
 
-        public void CreateTicket(string typeofvehicle, string depPlace, string arrivPlace, double price, SqlDateTime depTime, SqlDateTime arrivDate, bool passed = false)
+        // Create a new ticket
+        public void CreateTicket(string typeOfVehicle, string depPlace, string arrivPlace, double price, SqlDateTime depTime, SqlDateTime arrivDate, bool passed = false)
         {
-            repositoryInstance.AddTicket(typeofvehicle, depPlace, arrivPlace, price, depTime, arrivDate, passed);
+            repositoryInstance.AddTicket(typeOfVehicle, depPlace, arrivPlace, price, depTime, arrivDate, passed);
         }
 
-        public void UpdateTicket(int id, string typeofvehicle, string depPlace, string arrivPlace, double price, SqlDateTime depTime, SqlDateTime arrivDate, bool passed = false)
+        // Update an existing ticket
+        public void UpdateTicket(int id, string typeOfVehicle, string depPlace, string arrivPlace, double price, SqlDateTime depTime, SqlDateTime arrivDate, bool passed = false)
         {
-            repositoryInstance.UpdateTicket(id, typeofvehicle, depPlace, arrivPlace, price, depTime, arrivDate, passed);
+            repositoryInstance.UpdateTicket(id, typeOfVehicle, depPlace, arrivPlace, price, depTime, arrivDate, passed);
         }
 
+        // Delete a ticket by ID
         public void DeleteTicket(int id)
         {
             repositoryInstance.DeleteTicket(id);
         }
-
     }
 }
