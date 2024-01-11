@@ -9,26 +9,27 @@ using TransportProject.DAL.Models;
 
 namespace TransportProject.PL.Controllers
 {
-    public class ManageTickets
+    public class ManageTicketsController
     {
-        private static ManageTickets instance = null;
+        private static ManageTicketsController instance = null;
         private static TicketController serviceController = TicketController.GetInstance();
         private static AccountController accountController = AccountController.GetInstance();
         private static BoughtTicketController btController = BoughtTicketController.GetInstance();
+        private static ActivityLogController aLogInstance = ActivityLogController.GetInstance();
         private int selectedIndex = 0;
         private int scroll = 0;
 
-        public static ManageTickets GetInstance()
+        public static ManageTicketsController GetInstance()
         {
             if (instance == null)
             {
-                instance = new ManageTickets();
+                instance = new ManageTicketsController();
             }
 
             return instance;
         }
 
-        private ManageTickets() { }
+        private ManageTicketsController() { }
 
         public void ShowManageTickets()
         {
@@ -72,6 +73,7 @@ namespace TransportProject.PL.Controllers
 
                         if (confirmKey == ConsoleKey.Y)
                         {
+                            aLogInstance.CreateActivity(LogInMenu.userId, "Admin has deleted a ticket with id: " + ticket[selectedIndex].Id);
                             serviceController.DeleteTicket(ticket[selectedIndex].Id);
                             btController.DeleteAllTicketsByTicketId(ticket[selectedIndex].Id);
                         }
@@ -120,6 +122,7 @@ namespace TransportProject.PL.Controllers
                             ticket[selectedIndex].ArrivalPlace = arrivPlace;
                             ticket[selectedIndex].TicketPrice = Convert.ToDouble(price);
 
+                            aLogInstance.CreateActivity(LogInMenu.userId, "Admin has updated an ticket with id: " + ticket[selectedIndex].Id);
                             serviceController.UpdateTicket(ticket[selectedIndex].Id, vehicle, depPlace, arrivPlace, Convert.ToDouble(price), ticket[selectedIndex].DepartureDate, ticket[selectedIndex].ArrivalDate);
                             BrowseTickets(ticket);
                         }

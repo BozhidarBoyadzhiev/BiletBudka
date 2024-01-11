@@ -13,13 +13,12 @@ namespace TransportProject.PL.Views
         public static void GetManageTickets()
         {
             TicketController tcInstance = TicketController.GetInstance();
-            ManageTickets mtIstance = ManageTickets.GetInstance();
+            ManageTicketsController mtIstance = ManageTicketsController.GetInstance();
             Console.Clear();
 
             List<Ticket> tickets = tcInstance.GetAllTickets();
 
             mtIstance.BrowseTickets(tickets);
-
         }
     }
 }

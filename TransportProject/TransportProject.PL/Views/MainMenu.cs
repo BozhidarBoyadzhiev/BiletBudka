@@ -41,21 +41,22 @@ namespace TransportProject.PL.Views
         }
         public static void HandleMenuOption(char option)
         {
-            AccountController accountControllerInstance = AccountController.GetInstance();
-            TicketController ticketControllerInstance = TicketController.GetInstance();
-            ManageTickets mTicketsControllerInstance = ManageTickets.GetInstance();
+            AccountController accountInstance = AccountController.GetInstance();
+            TicketController ticketInstance = TicketController.GetInstance();
+            ManageTicketsController mTicketsInstance = ManageTicketsController.GetInstance();
+            ActivityLogController aLogInstance = ActivityLogController.GetInstance();
 
             switch (option)
             {
                 case '1':
                     if (LogInMenu.userSession && LogInMenu.userType == "admin")
-                        accountControllerInstance.ShowManageAccounts();
-                    else if (LogInMenu.userSession) ticketControllerInstance.ShowProfileMenu();
-                    else accountControllerInstance.ShowSignUpMenu();
+                        accountInstance.ShowManageAccounts();
+                    else if (LogInMenu.userSession) ticketInstance.ShowProfileMenu();
+                    else accountInstance.ShowSignUpMenu();
                     break;
                 case '2':
                     if (LogInMenu.userSession && LogInMenu.userType == "admin")
-                        mTicketsControllerInstance.ShowManageTickets();
+                        mTicketsInstance.ShowManageTickets();
                     else if (LogInMenu.userSession)
                     {
                         Console.Write("Are you sure you want to delete your account? \nIf you want to delete your account press 'y' \nIf you want to cancel the deletion press any button\n");
@@ -63,19 +64,21 @@ namespace TransportProject.PL.Views
 
                         if (confirmation.Key == ConsoleKey.Y)
                         {
-                            accountControllerInstance.DeleteAccount(LogInMenu.userName);
+                            aLogInstance.CreateActivity(LogInMenu.userId, "User has deleted his account.");
+                            accountInstance.DeleteAccount(LogInMenu.userName);
                             LogInMenu.userSession = false;
                             LogInMenu.userName = "";
                         }
 
                         ShowMainMenu();
                     }
-                    else accountControllerInstance.ShowLoginMenu();
+                    else accountInstance.ShowLoginMenu();
                     break;
                 case '3':
                     if (LogInMenu.userSession && LogInMenu.userType == "admin")
-                        ;
-                    ticketControllerInstance.ShowBrowseMenu();
+                        aLogInstance.ShowActivityLogs();
+                    else
+                        ticketInstance.ShowBrowseMenu();
                     break;
                 case '4':
                     if (LogInMenu.userSession)

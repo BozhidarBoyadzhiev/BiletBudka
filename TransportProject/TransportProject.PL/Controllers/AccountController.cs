@@ -13,6 +13,7 @@ namespace TransportProject.PL.Controllers
     {
         private static AccountController instance = null;
         private static AccountService serviceInstance = AccountService.GetInstance();
+        private static ActivityLogController aLogInstance = ActivityLogController.GetInstance();
         private int selectedIndex = 0;
         private int scroll = 0;
 
@@ -190,6 +191,7 @@ namespace TransportProject.PL.Controllers
 
                         if (confirmation.Key == ConsoleKey.Y && account[selectedIndex].UserLevel == "user")
                         {
+                            aLogInstance.CreateActivity(LogInMenu.userId, "Admin has deleted an account with id: " + account[selectedIndex].Id);
                             DeleteAccount(account[selectedIndex].UserName);
                         }
 
@@ -206,6 +208,12 @@ namespace TransportProject.PL.Controllers
 
                         if (username == null)
                             return; // If Escaped, return to the main menu
+
+                        else if (UniqueUsername(username))
+                        {
+                            scroll = 0;
+                            BrowseUsers(account, "This username is already taken");
+                        }
 
                         string password = GetUserInput("Please enter the new password: ", isPassword: true);
 
@@ -224,6 +232,7 @@ namespace TransportProject.PL.Controllers
                         {
                             account[selectedIndex].UserName = username;
 
+                            aLogInstance.CreateActivity(LogInMenu.userId, "Admin has updated an account with id: " + account[selectedIndex].Id);
                             UpdateAccount(account[selectedIndex].Id, username, password);
                             BrowseUsers(account);
                         }

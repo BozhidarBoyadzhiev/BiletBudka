@@ -15,6 +15,7 @@ namespace TransportProject.PL.Controllers
         private static BoughtTicketController instance = null;
         private static TicketController tInstance = TicketController.GetInstance();
         private static BoughtTicketService serviceInstance = BoughtTicketService.GetInstance();
+        private static ActivityLogController aLogInstance = ActivityLogController.GetInstance();
         private int selectedIndex;
         private int scroll = 0;
 
@@ -124,6 +125,7 @@ namespace TransportProject.PL.Controllers
                         scroll += 8;
                         break;
                     case ConsoleKey.Enter:
+                        aLogInstance.CreateActivity(LogInMenu.userId, "User has deleted a ticket with id: " + tickets[selectedIndex].Id + " from his account: ");
                         DeleteReservedTicket(LogInMenu.userId, tickets[selectedIndex].Id);
                         acInstance.ShowMainMenu();
                         break;

@@ -13,6 +13,7 @@ namespace TransportProject.PL.Controllers
     public class TicketController
     {
         private static TicketController instance = null;
+        private static ActivityLogController aLogInstance = ActivityLogController.GetInstance();
         private static TicketService serviceInstance = TicketService.GetInstance();
         private int selectedIndex = 0;
         private int scroll = 0;
@@ -131,6 +132,7 @@ namespace TransportProject.PL.Controllers
                                 }
                                 else
                                 {
+                                    aLogInstance.CreateActivity(LogInMenu.userId, "User has added a ticket with id: " + tickets[selectedIndex].Id);
                                     btController.CreateReservedTicket(LogInMenu.userId, selectedTicket.Id);
                                     acInstance.ShowMainMenu();
                                 }
@@ -148,8 +150,6 @@ namespace TransportProject.PL.Controllers
 
         public void DisplayTicketInfo(Ticket ticket)
         {
-                
-
             Console.WriteLine("╔═════════════════════════════════════════════╗");
             Console.WriteLine($"║ Type of Vehicle: {ticket.TypeOfVehicle,-26} ║");
             Console.WriteLine($"║ Departure Place: {ticket.DeparturePlace,-26} ║");

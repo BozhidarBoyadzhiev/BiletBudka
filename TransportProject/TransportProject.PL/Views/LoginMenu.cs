@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Data.SqlTypes;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -17,6 +18,11 @@ namespace TransportProject.PL.Views
         public static void GetLogInMenu(string error = "")
         {
             AccountController controllerInstance = AccountController.GetInstance();
+            ActivityLogController aLogInstance = ActivityLogController.GetInstance();
+
+            DateTime currentDateTime = DateTime.Now;
+            SqlDateTime sqlDateTime = new SqlDateTime(currentDateTime);
+
             Console.Clear();
 
             controllerInstance.ShowMainMenu("BiletBudka - Log In");
@@ -52,6 +58,7 @@ namespace TransportProject.PL.Views
                     userType = field.UserLevel;
                 }
 
+                //aLogInstance.CreateActivity(userId, "User has logged");
                 controllerInstance.ShowMainMenu();
             }
         }
