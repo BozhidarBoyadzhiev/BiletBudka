@@ -158,6 +158,28 @@ namespace TransportProject.DAL.Repositories
 
             connection.Close();
         }
+
+        public void ReinstateAccount(string username)
+        {
+            Microsoft.Data.SqlClient.SqlConnection connection = DBConnection.GetInstance();
+
+            string commandString = "UPDATE [Users] SET " +
+                "[Deleted] = @Deleted " +
+                "WHERE [UserName] = @Username";
+
+
+            connection.Open();
+
+            Microsoft.Data.SqlClient.SqlCommand command = new Microsoft.Data.SqlClient.SqlCommand(commandString, connection);
+
+            command.Parameters.AddWithValue("@Deleted", 0);
+            command.Parameters.AddWithValue("@UserName", username);
+
+            command.ExecuteNonQuery();
+
+            connection.Close();
+        }
+
         static void Main(string[] args)
         {
 

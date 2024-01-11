@@ -13,7 +13,7 @@ namespace TransportProject.PL.Views
         {
             Console.ForegroundColor = ConsoleColor.White;
             int titleLength = title.Length;
-            if (LogInMenu.userSession && LogInMenu.userType == "admin") titleLength = $"Welcome to Admin Panel".Length;
+            if (LogInMenu.userSession && LogInMenu.userType != "user") titleLength = $"Welcome to Admin Panel".Length;
             else if (LogInMenu.userSession) titleLength = $"Welcome {LogInMenu.userName} to BiletBudka".Length;
             
 
@@ -25,13 +25,13 @@ namespace TransportProject.PL.Views
             string spaces = new string(' ', spacesBefore);
 
             Console.WriteLine("╔══════════════════════════════════════════════════════════════════════════════════════╗");
-            if (LogInMenu.userSession && LogInMenu.userType == "admin") Console.WriteLine($"║{spaces} Welcome to Admin Panel  {new string(' ', spacesAfter - 1)} ║");
+            if (LogInMenu.userSession && LogInMenu.userType != "user") Console.WriteLine($"║{spaces} Welcome to Admin Panel  {new string(' ', spacesAfter - 1)} ║");
             else if (LogInMenu.userSession) Console.WriteLine($"║{spaces} Welcome {LogInMenu.userName} to BiletBudka  {new string(' ', spacesAfter - 1)} ║");
             else Console.WriteLine($"║{spaces} {title} {new string(' ', spacesAfter)} ║");
             Console.WriteLine("╠══════════════════════════════════════════════════════════════════════════════════════╣");
             Console.WriteLine("║                              To go back press \"Escape\"                               ║");
             Console.WriteLine("╠══════════════════════════════════════════════════════════════════════════════════════╣");
-            if (LogInMenu.userSession && LogInMenu.userType == "admin")
+            if (LogInMenu.userSession && LogInMenu.userType != "user")
                 Console.WriteLine("║   1. Manage Accounts      2. Manage Tickets      3. Activit Log       4. Log Out     ║");
             else if (LogInMenu.userSession)
                 Console.WriteLine("║   1. My Tickets        2. Delete my account        3. Browse          4. Log Out     ║");
@@ -49,13 +49,13 @@ namespace TransportProject.PL.Views
             switch (option)
             {
                 case '1':
-                    if (LogInMenu.userSession && LogInMenu.userType == "admin")
+                    if (LogInMenu.userSession && LogInMenu.userType != "user")
                         accountInstance.ShowManageAccounts();
                     else if (LogInMenu.userSession) ticketInstance.ShowProfileMenu();
                     else accountInstance.ShowSignUpMenu();
                     break;
                 case '2':
-                    if (LogInMenu.userSession && LogInMenu.userType == "admin")
+                    if (LogInMenu.userSession && LogInMenu.userType != "user")
                         mTicketsInstance.ShowManageTickets();
                     else if (LogInMenu.userSession)
                     {
@@ -75,7 +75,7 @@ namespace TransportProject.PL.Views
                     else accountInstance.ShowLoginMenu();
                     break;
                 case '3':
-                    if (LogInMenu.userSession && LogInMenu.userType == "admin")
+                    if (LogInMenu.userSession && LogInMenu.userType != "user")
                         aLogInstance.ShowActivityLogs();
                     else
                         ticketInstance.ShowBrowseMenu();
@@ -83,6 +83,7 @@ namespace TransportProject.PL.Views
                 case '4':
                     if (LogInMenu.userSession)
                     {
+                        aLogInstance.CreateActivity(LogInMenu.userId, "User has logged out");
                         LogInMenu.userSession = false;
                         ShowMainMenu();
                     }

@@ -67,7 +67,8 @@ namespace TransportProject.PL.Controllers
                     Console.ForegroundColor = ConsoleColor.White;
                 }
 
-                DisplayTicketInfo(tickets[i]);
+                if (tickets[i].Passed != true)
+                    DisplayTicketInfo(tickets[i]);
             }
             
             if (scroll <= 0)
@@ -138,7 +139,6 @@ namespace TransportProject.PL.Controllers
                                 }
                             }
                         }
-                        //scroll = 0;
                         break;
 
                     case ConsoleKey.Escape:
@@ -166,7 +166,7 @@ namespace TransportProject.PL.Controllers
 
             foreach (Ticket ticket in tickets)
             {
-                DisplayTicketInfo(ticket);
+                 DisplayTicketInfo(ticket);
             }
         }
 

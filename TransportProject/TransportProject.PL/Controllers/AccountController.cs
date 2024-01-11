@@ -180,27 +180,31 @@ namespace TransportProject.PL.Controllers
                         {
                             BrowseUsers(account, "You cannot delete another admin's account.\nPress any button to go back.");
                         }
-                        else if (account[selectedIndex].Deleted == true)
-                        {
-                            BrowseUsers(account, "You cannot delete a user's account when it's already deleted");
-                        }
 
-                        Console.Write("Are you sure you want to delete your account? \nIf you want to delete your account press 'y' \nIf you want to cancel the deletion press any button\n");
+                        Console.Write("Are you sure you want to delete this account? \nIf you want to delete this account press 'd' \nIf you want to reinstate an account press 'r' \nIf you want to cancel the deletion press any button\n");
 
                         ConsoleKeyInfo confirmation = Console.ReadKey(true);
 
-                        if (confirmation.Key == ConsoleKey.Y && account[selectedIndex].UserLevel == "user")
+                        if (confirmation.Key == ConsoleKey.D && account[selectedIndex].UserLevel == "user" && account[selectedIndex].Deleted == false)
                         {
                             aLogInstance.CreateActivity(LogInMenu.userId, "Admin has deleted an account with id: " + account[selectedIndex].Id);
                             DeleteAccount(account[selectedIndex].UserName);
+                        }
+                        else if (confirmation.Key == ConsoleKey.D && account[selectedIndex].UserLevel == "user" && account[selectedIndex].Deleted == true)
+                            BrowseUsers(account, "You cannot delete a user's account when it's already deleted");
+                        else if (confirmation.Key == ConsoleKey.R && account[selectedIndex].UserLevel == "user")
+                        {
+                            aLogInstance.CreateActivity(LogInMenu.userId, "Admin has reinstated an account with id: " + account[selectedIndex].Id);
+                            serviceInstance.ReinstateAccount(account[selectedIndex].UserName);
                         }
 
                         scroll = 0;
                         break;
                     case ConsoleKey.Enter:
                         Console.Clear();
-                        if (account[selectedIndex].UserLevel != "user")
+                        if (LogInMenu.userType == "admin" && account[selectedIndex].UserLevel == "admin")
                         {
+                            scroll = 0;
                             BrowseUsers(account, "You cannot update another admin's account.");
                         }
 
@@ -215,25 +219,53 @@ namespace TransportProject.PL.Controllers
                             BrowseUsers(account, "This username is already taken");
                         }
 
-                        string password = GetUserInput("Please enter the new password: ", isPassword: true);
+                        if (LogInMenu.userType == "superadmin")
+                        {
+                            string password = GetUserInput("Please enter the new password: ", isPassword: true);
 
-                        if (password == null)
-                            return; // If Escaped, return to the main menu
+                            if (password == null)
+                                return; // If Escaped, return to the main menu
 
-                        if (IsEmpty(username, password) == true)
-                            BrowseUsers(account, "Username/password input is required");
+                            account[selectedIndex].Password = password;                            
+                            
+                            string userlevel = GetUserInput("Please enter \"user\" or \"admin\": ");
+
+                            if (userlevel == null)
+                                return; // If Escaped, return to the main menu
+
+
+                            if (userlevel != "user" || userlevel != "admin")
+                            {
+                                scroll = 0;
+                                BrowseUsers(account, "You can change the user only to user or admin!");
+                            }
+
+                            account[selectedIndex].UserLevel = userlevel;
+                        }
+
+                        if (IsEmpty(username, account[selectedIndex].Password) == true)
+                        {
+                            scroll = 0;
+                            BrowseUsers(account, "You cannot leave an input empty!");
+                        }
 
                         string confirm = GetUserInput("Enter your password to confirm or type \"cancel\": ", isPassword: true);
 
                         if (confirm == null)
                             return; // If Escaped, return to the main menu
 
+                        else if (!CheckUnderThreeSymbols(username, account[selectedIndex].Password))
+                        {
+                            scroll = 0;
+                            BrowseUsers(account, "Your input has to be longer than 3 symbols");
+                        }
+
                         if (confirm != "cancel" && VerifyPassword(LogInMenu.userName, confirm))
                         {
                             account[selectedIndex].UserName = username;
 
                             aLogInstance.CreateActivity(LogInMenu.userId, "Admin has updated an account with id: " + account[selectedIndex].Id);
-                            UpdateAccount(account[selectedIndex].Id, username, password);
+                            UpdateAccount(account[selectedIndex].Id, username, account[selectedIndex].Password, userlevel: account[selectedIndex].UserLevel);
                             BrowseUsers(account);
                         }
                         else
@@ -273,6 +305,9 @@ namespace TransportProject.PL.Controllers
                 DisplayUser(account[i]);
                 Console.ForegroundColor = ConsoleColor.White;
             }
+
+            if (scroll < 0)
+                scroll = 0;
 
             Console.SetCursorPosition(0, scroll);
         }

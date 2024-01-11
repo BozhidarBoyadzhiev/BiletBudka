@@ -47,6 +47,10 @@ namespace TransportProject.BLL.Services
         {
             repositoryInstance.DeleteAccount(username);
         }
+        public void ReinstateAccount(string username)
+        {
+            repositoryInstance.ReinstateAccount(username);
+        }
 
         public static bool IsEmpty(string? username, string? password)
         {

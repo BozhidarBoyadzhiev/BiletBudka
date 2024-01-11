@@ -58,7 +58,7 @@ namespace TransportProject.PL.Views
                     userType = field.UserLevel;
                 }
 
-                //aLogInstance.CreateActivity(userId, "User has logged");
+                aLogInstance.CreateActivity(userId, "User has logged");
                 controllerInstance.ShowMainMenu();
             }
         }
