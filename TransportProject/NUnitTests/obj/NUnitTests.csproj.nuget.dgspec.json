@@ -1,0 +1,264 @@
+{
+  "format": 1,
+  "restore": {
+    "C:\\Users\\bojko.DESKTOP-IFL6KMK\\Documents\\2324-technologies-11-transport-assignment-BozhidarBoyadzhiev\\TransportProject\\NUnitTests\\NUnitTests.csproj": {}
+  },
+  "projects": {
+    "C:\\Users\\bojko.DESKTOP-IFL6KMK\\Documents\\2324-technologies-11-transport-assignment-BozhidarBoyadzhiev\\TransportProject\\NUnitTests\\NUnitTests.csproj": {
+      "version": "1.0.0",
+      "restore": {
+        "projectUniqueName": "C:\\Users\\bojko.DESKTOP-IFL6KMK\\Documents\\2324-technologies-11-transport-assignment-BozhidarBoyadzhiev\\TransportProject\\NUnitTests\\NUnitTests.csproj",
+        "projectName": "NUnitTests",
+        "projectPath": "C:\\Users\\bojko.DESKTOP-IFL6KMK\\Documents\\2324-technologies-11-transport-assignment-BozhidarBoyadzhiev\\TransportProject\\NUnitTests\\NUnitTests.csproj",
+        "packagesPath": "C:\\Users\\bojko.DESKTOP-IFL6KMK\\.nuget\\packages\\",
+        "outputPath": "C:\\Users\\bojko.DESKTOP-IFL6KMK\\Documents\\2324-technologies-11-transport-assignment-BozhidarBoyadzhiev\\TransportProject\\NUnitTests\\obj\\",
+        "projectStyle": "PackageReference",
+        "configFilePaths": [
+          "C:\\Users\\bojko.DESKTOP-IFL6KMK\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
+        ],
+        "originalTargetFrameworks": [
+          "net6.0"
+        ],
+        "sources": {
+          "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
+          "https://api.nuget.org/v3/index.json": {}
+        },
+        "frameworks": {
+          "net6.0": {
+            "targetAlias": "net6.0",
+            "projectReferences": {
+              "C:\\Users\\bojko.DESKTOP-IFL6KMK\\Documents\\2324-technologies-11-transport-assignment-BozhidarBoyadzhiev\\TransportProject\\TransportProject.PL\\TransportProject.PL.csproj": {
+                "projectPath": "C:\\Users\\bojko.DESKTOP-IFL6KMK\\Documents\\2324-technologies-11-transport-assignment-BozhidarBoyadzhiev\\TransportProject\\TransportProject.PL\\TransportProject.PL.csproj"
+              }
+            }
+          }
+        },
+        "warningProperties": {
+          "warnAsError": [
+            "NU1605"
+          ]
+        }
+      },
+      "frameworks": {
+        "net6.0": {
+          "targetAlias": "net6.0",
+          "dependencies": {
+            "Microsoft.NET.Test.Sdk": {
+              "target": "Package",
+              "version": "[16.11.0, )"
+            },
+            "NUnit": {
+              "target": "Package",
+              "version": "[3.13.2, )"
+            },
+            "NUnit3TestAdapter": {
+              "target": "Package",
+              "version": "[4.0.0, )"
+            },
+            "coverlet.collector": {
+              "target": "Package",
+              "version": "[3.1.0, )"
+            }
+          },
+          "imports": [
+            "net461",
+            "net462",
+            "net47",
+            "net471",
+            "net472",
+            "net48"
+          ],
+          "assetTargetFallback": true,
+          "warn": true,
+          "frameworkReferences": {
+            "Microsoft.NETCore.App": {
+              "privateAssets": "all"
+            }
+          },
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\6.0.100\\RuntimeIdentifierGraph.json"
+        }
+      }
+    },
+    "C:\\Users\\bojko.DESKTOP-IFL6KMK\\Documents\\2324-technologies-11-transport-assignment-BozhidarBoyadzhiev\\TransportProject\\TransportProject.BLL\\TransportProject.BLL.csproj": {
+      "version": "1.0.0",
+      "restore": {
+        "projectUniqueName": "C:\\Users\\bojko.DESKTOP-IFL6KMK\\Documents\\2324-technologies-11-transport-assignment-BozhidarBoyadzhiev\\TransportProject\\TransportProject.BLL\\TransportProject.BLL.csproj",
+        "projectName": "TransportProject.BLL",
+        "projectPath": "C:\\Users\\bojko.DESKTOP-IFL6KMK\\Documents\\2324-technologies-11-transport-assignment-BozhidarBoyadzhiev\\TransportProject\\TransportProject.BLL\\TransportProject.BLL.csproj",
+        "packagesPath": "C:\\Users\\bojko.DESKTOP-IFL6KMK\\.nuget\\packages\\",
+        "outputPath": "C:\\Users\\bojko.DESKTOP-IFL6KMK\\Documents\\2324-technologies-11-transport-assignment-BozhidarBoyadzhiev\\TransportProject\\TransportProject.BLL\\obj\\",
+        "projectStyle": "PackageReference",
+        "configFilePaths": [
+          "C:\\Users\\bojko.DESKTOP-IFL6KMK\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
+        ],
+        "originalTargetFrameworks": [
+          "net6.0"
+        ],
+        "sources": {
+          "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
+          "https://api.nuget.org/v3/index.json": {}
+        },
+        "frameworks": {
+          "net6.0": {
+            "targetAlias": "net6.0",
+            "projectReferences": {
+              "C:\\Users\\bojko.DESKTOP-IFL6KMK\\Documents\\2324-technologies-11-transport-assignment-BozhidarBoyadzhiev\\TransportProject\\TransportProject.DAL\\TransportProject.DAL.csproj": {
+                "projectPath": "C:\\Users\\bojko.DESKTOP-IFL6KMK\\Documents\\2324-technologies-11-transport-assignment-BozhidarBoyadzhiev\\TransportProject\\TransportProject.DAL\\TransportProject.DAL.csproj"
+              }
+            }
+          }
+        },
+        "warningProperties": {
+          "warnAsError": [
+            "NU1605"
+          ]
+        }
+      },
+      "frameworks": {
+        "net6.0": {
+          "targetAlias": "net6.0",
+          "imports": [
+            "net461",
+            "net462",
+            "net47",
+            "net471",
+            "net472",
+            "net48"
+          ],
+          "assetTargetFallback": true,
+          "warn": true,
+          "frameworkReferences": {
+            "Microsoft.NETCore.App": {
+              "privateAssets": "all"
+            }
+          },
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\6.0.100\\RuntimeIdentifierGraph.json"
+        }
+      }
+    },
+    "C:\\Users\\bojko.DESKTOP-IFL6KMK\\Documents\\2324-technologies-11-transport-assignment-BozhidarBoyadzhiev\\TransportProject\\TransportProject.DAL\\TransportProject.DAL.csproj": {
+      "version": "1.0.0",
+      "restore": {
+        "projectUniqueName": "C:\\Users\\bojko.DESKTOP-IFL6KMK\\Documents\\2324-technologies-11-transport-assignment-BozhidarBoyadzhiev\\TransportProject\\TransportProject.DAL\\TransportProject.DAL.csproj",
+        "projectName": "TransportProject.DAL",
+        "projectPath": "C:\\Users\\bojko.DESKTOP-IFL6KMK\\Documents\\2324-technologies-11-transport-assignment-BozhidarBoyadzhiev\\TransportProject\\TransportProject.DAL\\TransportProject.DAL.csproj",
+        "packagesPath": "C:\\Users\\bojko.DESKTOP-IFL6KMK\\.nuget\\packages\\",
+        "outputPath": "C:\\Users\\bojko.DESKTOP-IFL6KMK\\Documents\\2324-technologies-11-transport-assignment-BozhidarBoyadzhiev\\TransportProject\\TransportProject.DAL\\obj\\",
+        "projectStyle": "PackageReference",
+        "configFilePaths": [
+          "C:\\Users\\bojko.DESKTOP-IFL6KMK\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
+        ],
+        "originalTargetFrameworks": [
+          "net6.0"
+        ],
+        "sources": {
+          "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
+          "https://api.nuget.org/v3/index.json": {}
+        },
+        "frameworks": {
+          "net6.0": {
+            "targetAlias": "net6.0",
+            "projectReferences": {}
+          }
+        },
+        "warningProperties": {
+          "warnAsError": [
+            "NU1605"
+          ]
+        }
+      },
+      "frameworks": {
+        "net6.0": {
+          "targetAlias": "net6.0",
+          "dependencies": {
+            "Microsoft.Data.SqlClient": {
+              "target": "Package",
+              "version": "[5.1.2, )"
+            },
+            "System.Data.SqlClient": {
+              "target": "Package",
+              "version": "[4.8.5, )"
+            }
+          },
+          "imports": [
+            "net461",
+            "net462",
+            "net47",
+            "net471",
+            "net472",
+            "net48"
+          ],
+          "assetTargetFallback": true,
+          "warn": true,
+          "frameworkReferences": {
+            "Microsoft.NETCore.App": {
+              "privateAssets": "all"
+            }
+          },
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\6.0.100\\RuntimeIdentifierGraph.json"
+        }
+      }
+    },
+    "C:\\Users\\bojko.DESKTOP-IFL6KMK\\Documents\\2324-technologies-11-transport-assignment-BozhidarBoyadzhiev\\TransportProject\\TransportProject.PL\\TransportProject.PL.csproj": {
+      "version": "1.0.0",
+      "restore": {
+        "projectUniqueName": "C:\\Users\\bojko.DESKTOP-IFL6KMK\\Documents\\2324-technologies-11-transport-assignment-BozhidarBoyadzhiev\\TransportProject\\TransportProject.PL\\TransportProject.PL.csproj",
+        "projectName": "TransportProject.PL",
+        "projectPath": "C:\\Users\\bojko.DESKTOP-IFL6KMK\\Documents\\2324-technologies-11-transport-assignment-BozhidarBoyadzhiev\\TransportProject\\TransportProject.PL\\TransportProject.PL.csproj",
+        "packagesPath": "C:\\Users\\bojko.DESKTOP-IFL6KMK\\.nuget\\packages\\",
+        "outputPath": "C:\\Users\\bojko.DESKTOP-IFL6KMK\\Documents\\2324-technologies-11-transport-assignment-BozhidarBoyadzhiev\\TransportProject\\TransportProject.PL\\obj\\",
+        "projectStyle": "PackageReference",
+        "configFilePaths": [
+          "C:\\Users\\bojko.DESKTOP-IFL6KMK\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
+        ],
+        "originalTargetFrameworks": [
+          "net6.0"
+        ],
+        "sources": {
+          "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
+          "https://api.nuget.org/v3/index.json": {}
+        },
+        "frameworks": {
+          "net6.0": {
+            "targetAlias": "net6.0",
+            "projectReferences": {
+              "C:\\Users\\bojko.DESKTOP-IFL6KMK\\Documents\\2324-technologies-11-transport-assignment-BozhidarBoyadzhiev\\TransportProject\\TransportProject.BLL\\TransportProject.BLL.csproj": {
+                "projectPath": "C:\\Users\\bojko.DESKTOP-IFL6KMK\\Documents\\2324-technologies-11-transport-assignment-BozhidarBoyadzhiev\\TransportProject\\TransportProject.BLL\\TransportProject.BLL.csproj"
+              }
+            }
+          }
+        },
+        "warningProperties": {
+          "warnAsError": [
+            "NU1605"
+          ]
+        }
+      },
+      "frameworks": {
+        "net6.0": {
+          "targetAlias": "net6.0",
+          "imports": [
+            "net461",
+            "net462",
+            "net47",
+            "net471",
+            "net472",
+            "net48"
+          ],
+          "assetTargetFallback": true,
+          "warn": true,
+          "frameworkReferences": {
+            "Microsoft.NETCore.App": {
+              "privateAssets": "all"
+            }
+          },
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\6.0.100\\RuntimeIdentifierGraph.json"
+        }
+      }
+    }
+  }
+}

@@ -91,31 +91,31 @@ namespace TransportProject.PL.Controllers
         // Check if a username is unique
         public bool UniqueUsername(string username)
         {
-            return AccountService.UniqueUsername(username);
+            return serviceInstance.UniqueUsername(username);
         }
 
         // Verify user password
         public bool VerifyPassword(string username, string password)
         {
-            return AccountService.VerifyPassword(username, password);
+            return serviceInstance.VerifyPassword(username, password);
         }
 
         // Check if the account is deleted
         public bool IsDeleted(string username)
         {
-            return AccountService.IsDeleted(username);
+            return serviceInstance.IsDeleted(username);
         }
 
         // Check if username and password are empty
         public bool IsEmpty(string username, string password)
         {
-            return AccountService.IsEmpty(username, password);
+            return serviceInstance.IsEmpty(username, password);
         }
 
         // Check if username and password have at least three symbols
         public bool CheckUnderThreeSymbols(string username, string password)
         {
-            return AccountService.CheckUnderThreeSymbols(username, password);
+            return serviceInstance.CheckUnderThreeSymbols(username, password);
         }
 
         // Get an account by username

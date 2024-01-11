@@ -1,10 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-
-namespace TransportProject.DAL.Models
+﻿namespace TransportProject.DAL.Models
 {
     public class BoughtTicket
     {
@@ -17,11 +11,6 @@ namespace TransportProject.DAL.Models
             UserId = 0;
             TicketId = 0;
             Passed = false;
-        } 
-
-        public override string ToString()
-        {
-            return UserId + "," + TicketId + ",";
         }
     }
 }

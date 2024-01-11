@@ -1,9 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Data.SqlTypes;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using System.Data.SqlTypes;
 
 namespace TransportProject.DAL.Models
 {
@@ -31,11 +26,6 @@ namespace TransportProject.DAL.Models
             DepartureDate = new SqlDateTime();
             ArrivalDate = new SqlDateTime();
             Passed = false;
-        }
-
-        public override string ToString()
-        {
-            return Id + "," + TypeOfVehicle + "," + DeparturePlace + "," + ArrivalPlace + "," + TicketPrice + "," + DepartureDate + "," + ArrivalDate + "," + Passed;
         }
     }
 }

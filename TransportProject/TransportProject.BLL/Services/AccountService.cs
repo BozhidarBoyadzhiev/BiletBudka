@@ -60,19 +60,19 @@ namespace TransportProject.BLL.Services
         }
 
         // Check if username or password is empty or contains only whitespaces
-        public static bool IsEmpty(string? username, string? password)
+        public bool IsEmpty(string? username, string? password)
         {
             return string.IsNullOrWhiteSpace(username) || string.IsNullOrWhiteSpace(password);
         }
 
         // Check if username and password have at least three symbols
-        public static bool CheckUnderThreeSymbols(string username, string password)
+        public bool CheckUnderThreeSymbols(string username, string password)
         {
             return username.Length > 3 && password.Length > 3;
         }
 
         // Check if an account with the given username is deleted
-        public static bool IsDeleted(string username)
+        public bool IsDeleted(string username)
         {
             List<Account> accounts = repositoryInstance.GetAccountByName(username);
 
@@ -88,7 +88,7 @@ namespace TransportProject.BLL.Services
         }
 
         // Verify the password for a given username
-        public static bool VerifyPassword(string username, string inputPassword)
+        public bool VerifyPassword(string username, string inputPassword)
         {
             List<Account> accounts = repositoryInstance.GetAccountByName(username);
 
@@ -106,7 +106,7 @@ namespace TransportProject.BLL.Services
         }
 
         // Check if the given username is unique
-        public static bool UniqueUsername(string username)
+        public bool UniqueUsername(string username)
         {
             List<Account> accounts = repositoryInstance.GetAccountByName(username);
 

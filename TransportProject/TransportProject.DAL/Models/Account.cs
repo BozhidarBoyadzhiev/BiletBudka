@@ -1,10 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-
-namespace TransportProject.DAL.Models
+﻿namespace TransportProject.DAL.Models
 {
     public class Account
     {
@@ -21,11 +15,6 @@ namespace TransportProject.DAL.Models
             Password = "NotDefined";
             UserLevel = "user";
             Deleted = false;
-        }
-
-        public override string ToString()
-        {
-            return Id + "," + UserName +  "," + Password + "," + UserLevel + "," + Deleted;
         }
     }
 }

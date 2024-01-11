@@ -1,5 +1,5 @@
 ﻿using Microsoft.Data.SqlClient;
-using StorageManagementSystem.SqlConnection.Data;
+using TransportProject.SqlConnection.Data;
 using TransportProject.DAL.Models;
 
 namespace TransportProject.DAL.Repositories
