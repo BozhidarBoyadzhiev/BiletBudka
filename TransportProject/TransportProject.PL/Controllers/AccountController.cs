@@ -236,10 +236,11 @@ namespace TransportProject.PL.Controllers
 
                         if (LogInMenu.userType == "superadmin")
                         {
+                            Console.WriteLine("Leave empty if you want to have the same password");
                             string password = GetUserInput("Please enter the new password: ", isPassword: true);
 
                             if (password == null)
-                                return; // If Escaped, return to the main menu
+                                password = account[selectedIndex].Password;
 
                             account[selectedIndex].Password = password;
 
