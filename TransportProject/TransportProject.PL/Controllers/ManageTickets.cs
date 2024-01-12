@@ -4,7 +4,7 @@ using TransportProject.PL.Views;
 
 namespace TransportProject.PL.Controllers
 {
-    public class ManageTicketsController
+    public class ManageTicketsController : IManageTicketsController
     {
         private static ManageTicketsController instance = null;
         private static TicketController serviceController = TicketController.GetInstance();

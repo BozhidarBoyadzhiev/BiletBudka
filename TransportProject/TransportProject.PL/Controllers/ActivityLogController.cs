@@ -5,7 +5,7 @@ using TransportProject.PL.Views;
 
 namespace TransportProject.PL.Controllers
 {
-    public class ActivityLogController
+    public class ActivityLogController : IActivityLogController
     {
         private static ActivityLogController instance = null;
         private static ActivityLogService serviceInstance = ActivityLogService.GetInstance();

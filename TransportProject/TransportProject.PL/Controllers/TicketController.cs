@@ -5,7 +5,7 @@ using System.Data.SqlTypes;
 
 namespace TransportProject.PL.Controllers
 {
-    public class TicketController
+    public class TicketController : ITicketController
     {
         private static TicketController instance = null;
         private static ActivityLogController aLogInstance = ActivityLogController.GetInstance();

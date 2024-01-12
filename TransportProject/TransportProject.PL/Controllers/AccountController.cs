@@ -6,7 +6,7 @@ using TransportProject.DAL.Models;
 
 namespace TransportProject.PL.Controllers
 {
-    public class AccountController
+    public class AccountController : IAccountController
     {
         private static AccountController instance = null;
         private static AccountService serviceInstance = AccountService.GetInstance();
@@ -166,7 +166,7 @@ namespace TransportProject.PL.Controllers
         }
 
         // Browse and manage users (update or delete)
-        public void BrowseUsers(List<Account> account, string message = "To update user's information press \"Enter\"\nTo delete user press \"Backspace\" \nPress \"Escape\" to go back")
+        public void BrowseUsers(List<Account> account, string message = "To update user's information press \"Enter\"\nTo delete user press \"Backspace\"\nIf you want to reinstate an account press 'r'  \nPress \"Escape\" to go back")
         {
             AccountController acInstance = AccountController.GetInstance();
 
@@ -190,118 +190,15 @@ namespace TransportProject.PL.Controllers
                         break;
                     case ConsoleKey.Backspace:
                         Console.Clear();
-
-                        if (LogInMenu.userType == "admin" && (account[selectedIndex].UserLevel == "admin" || account[selectedIndex].UserLevel == "superadmin"))
-                        {
-                            BrowseUsers(account, "You cannot delete another admin's account.");
-                        }
-
-                        if (LogInMenu.userType == "superadmin" && account[selectedIndex].UserLevel == "superadmin")
-                        {
-                            BrowseUsers(account, "You cannot delete another super admin's account.");
-                        }
-
-                        Console.Write("Are you sure you want to delete this account? \nIf you want to delete this account press 'd' \nIf you want to reinstate an account press 'r' \nIf you want to cancel the deletion press any button\n");
-
-                        ConsoleKeyInfo confirmation = Console.ReadKey(true);
-
-                        if (confirmation.Key == ConsoleKey.D && account[selectedIndex].UserLevel == "user" && account[selectedIndex].Deleted == false)
-                        {
-                            aLogInstance.CreateActivity(LogInMenu.userId, "Admin has deleted an account with id: " + account[selectedIndex].Id);
-                            DeleteAccount(account[selectedIndex].UserName);
-                        }
-                        else if (confirmation.Key == ConsoleKey.D && account[selectedIndex].UserLevel == "user" && account[selectedIndex].Deleted == true)
-                            BrowseUsers(account, "You cannot delete a user's account when it's already deleted");
-                        else if (confirmation.Key == ConsoleKey.R && account[selectedIndex].UserLevel == "user")
-                        {
-                            aLogInstance.CreateActivity(LogInMenu.userId, "Admin has reinstated an account with id: " + account[selectedIndex].Id);
-                            serviceInstance.ReinstateAccount(account[selectedIndex].UserName);
-                        }
-
+                        DeleteUser(account);
                         scroll = 0;
+                        break;
+                    case ConsoleKey.R:
+                        ReinstateUser(account);
                         break;
                     case ConsoleKey.Enter:
                         Console.Clear();
-                        if (LogInMenu.userType == "admin" && (account[selectedIndex].UserLevel == "admin" || account[selectedIndex].UserLevel == "superadmin"))
-                        {
-                            scroll = 0;
-                            BrowseUsers(account, "You cannot update another admin's account.");
-                        }
-
-                        if (LogInMenu.userType == "superadmin" && account[selectedIndex].UserLevel == "superadmin")
-                        {
-                            BrowseUsers(account, "You cannot update another super admin's account.");
-                        }
-
-                        Console.WriteLine("Leave empty if you want to have the same username");
-                        string username = GetUserInput("Please enter the new username: ");
-
-                        if (username == null)
-                            return; // If Escaped, return to the main menu
-
-                        if (username == "")
-                            username = account[selectedIndex].UserName;
-
-                        else if (UniqueUsername(username))
-                        {
-                            scroll = 0;
-                            BrowseUsers(account, "This username is already taken");
-                        }
-
-                        if (LogInMenu.userType == "superadmin")
-                        {
-                            Console.WriteLine("Leave empty if you want to have the same password");
-                            string password = GetUserInput("Please enter the new password: ", isPassword: true);
-
-                            if (password == null)
-                                return;
-
-                            if (password == "")
-                                password = account[selectedIndex].Password;
-
-                            account[selectedIndex].Password = password;
-
-                            string userlevel = GetUserInput("Please enter \"user\" or \"admin\": ");
-
-                            if (userlevel == null)
-                                return; // If Escaped, return to the main menu
-
-                            if (userlevel != "user" && userlevel != "admin")
-                            {
-                                scroll = 0;
-                                BrowseUsers(account, "You can change the user only to user or admin!");
-                            }
-
-                            account[selectedIndex].UserLevel = userlevel;
-                        }
-
-                        string confirm = GetUserInput("Enter your password to confirm or type \"cancel\": ", isPassword: true);
-
-                        if (confirm == null)
-                            return; // If Escaped, return to the main menu
-
-                        if (IsEmpty(account[selectedIndex].UserName, account[selectedIndex].Password) == true)
-                        {
-                            scroll = 0;
-                            BrowseUsers(account, "You cannot leave the password input empty!");
-                        }
-                        else if (!CheckUnderThreeSymbols(username, account[selectedIndex].Password))
-                        {
-                            scroll = 0;
-                            BrowseUsers(account, "Your input has to be longer than 3 symbols");
-                        }
-
-                        if (confirm != "cancel" && VerifyPassword(LogInMenu.userName, confirm))
-                        {
-                            account[selectedIndex].UserName = username;
-
-                            aLogInstance.CreateActivity(LogInMenu.userId, "Admin has updated an account with id: " + account[selectedIndex].Id);
-                            UpdateAccount(account[selectedIndex].Id, username, account[selectedIndex].Password, userlevel: account[selectedIndex].UserLevel);
-                            BrowseUsers(account);
-                        }
-                        else
-                            BrowseUsers(account, "Wrong password or you canceled the update process.");
-
+                        UpdateUserInfo(account);
                         scroll = 0;
                         break;
 
@@ -310,6 +207,112 @@ namespace TransportProject.PL.Controllers
                         break;
                 }
             } while (key != ConsoleKey.Escape);
+        }
+
+        // Delete user
+        private void DeleteUser(List<Account> account)
+        {
+            if (LogInMenu.userType == "admin" && (account[selectedIndex].UserLevel == "admin" || account[selectedIndex].UserLevel == "superadmin"))
+            {
+                BrowseUsers(account, "You cannot delete another admin's account.");
+            }
+
+            if (LogInMenu.userType == "superadmin" && account[selectedIndex].UserLevel == "superadmin")
+            {
+                BrowseUsers(account, "You cannot delete another super admin's account.");
+            }
+
+            Console.Write("Are you sure you want to delete this account? \nIf you want to delete this account press 'd' \nIf you want to cancel the deletion press any button\n");
+
+            ConsoleKeyInfo confirmation = Console.ReadKey(true);
+
+            if (confirmation.Key == ConsoleKey.D && account[selectedIndex].UserLevel == "user" && account[selectedIndex].Deleted == false)
+            {
+                aLogInstance.CreateActivity(LogInMenu.userId, "Admin has deleted an account with id: " + account[selectedIndex].Id);
+                DeleteAccount(account[selectedIndex].UserName);
+            }
+            else if (confirmation.Key == ConsoleKey.D && account[selectedIndex].UserLevel == "user" && account[selectedIndex].Deleted == true)
+                BrowseUsers(account, "You cannot delete a user's account when it's already deleted");
+        }
+
+        // Reinstate user information
+        private void ReinstateUser(List<Account> accounts)
+        {
+            aLogInstance.CreateActivity(LogInMenu.userId, "Admin has reinstated an account with id: " + accounts[selectedIndex].Id);
+            serviceInstance.ReinstateAccount(accounts[selectedIndex].UserName);
+        }
+
+        // Update user information
+        private void UpdateUserInfo(List<Account> accounts)
+        {
+            Console.Clear();
+            string username = GetUserInput("Please enter the new username: ");
+
+            if (username == null)
+                return; // If Escaped, return to the main menu
+
+            if (username == "")
+                username = accounts[selectedIndex].UserName;
+
+            else if (UniqueUsername(username))
+            {
+                BrowseUsers(accounts, "This username is already taken");
+                return;
+            }
+
+            if (LogInMenu.userType == "superadmin")
+            {
+                Console.WriteLine("Leave empty if you want to have the same password");
+                string password = GetUserInput("Please enter the new password: ", isPassword: true);
+
+                if (password == null)
+                    return;
+
+                if (password == "")
+                    password = accounts[selectedIndex].Password;
+
+                accounts[selectedIndex].Password = password;
+
+                string userlevel = GetUserInput("Please enter \"user\" or \"admin\": ");
+
+                if (userlevel == null)
+                    return; // If Escaped, return to the main menu
+
+                if (userlevel != "user" && userlevel != "admin")
+                {
+                    BrowseUsers(accounts, "You can change the user only to user or admin!");
+                    return;
+                }
+
+                accounts[selectedIndex].UserLevel = userlevel;
+            }
+
+            string confirm = GetUserInput("Enter your password to confirm or type \"cancel\": ", isPassword: true);
+
+            if (confirm == null)
+                return; // If Escaped, return to the main menu
+
+            if (IsEmpty(accounts[selectedIndex].UserName, accounts[selectedIndex].Password))
+            {
+                BrowseUsers(accounts, "You cannot leave the password input empty!");
+                return;
+            }
+            else if (!CheckUnderThreeSymbols(username, accounts[selectedIndex].Password))
+            {
+                BrowseUsers(accounts, "Your input has to be longer than 3 symbols");
+                return;
+            }
+
+            if (confirm != "cancel" && VerifyPassword(LogInMenu.userName, confirm))
+            {
+                accounts[selectedIndex].UserName = username;
+
+                aLogInstance.CreateActivity(LogInMenu.userId, "Admin has updated an account with id: " + accounts[selectedIndex].Id);
+                UpdateAccount(accounts[selectedIndex].Id, username, accounts[selectedIndex].Password, userlevel: accounts[selectedIndex].UserLevel);
+                BrowseUsers(accounts);
+            }
+            else
+                BrowseUsers(accounts, "Wrong password or you canceled the update process.");
         }
 
         // Display user information

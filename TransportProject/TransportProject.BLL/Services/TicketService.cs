@@ -4,7 +4,7 @@ using TransportProject.DAL.Repositories;
 
 namespace TransportProject.BLL.Services
 {
-    public class TicketService
+    public class TicketService : ITicketService
     {
         private static TicketService instance = null;
         private static TicketRepository repositoryInstance = TicketRepository.GetInstance();

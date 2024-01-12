@@ -3,7 +3,7 @@ using TransportProject.DAL.Repositories;
 
 namespace TransportProject.BLL.Services
 {
-    public class BoughtTicketService
+    public class BoughtTicketService : IBoughtTicketService
     {
         private static BoughtTicketService instance = null;
         private static BoughtTicketRepository repositoryInstance = BoughtTicketRepository.GetInstance();

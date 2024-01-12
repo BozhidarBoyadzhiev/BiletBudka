@@ -4,7 +4,7 @@ using TransportProject.DAL.Repositories;
 
 namespace TransportProject.BLL.Services
 {
-    public class ActivityLogService
+    public class ActivityLogService : IActivityLogService
     {
         private static ActivityLogService instance = null;
         private static ActivityLogRepository repositoryInstance = ActivityLogRepository.GetInstance();

@@ -3,7 +3,7 @@ using TransportProject.DAL.Repositories;
 
 namespace TransportProject.BLL.Services
 {
-    public class AccountService
+    public class AccountService : IAccountService
     {
         private static AccountService instance = null;
         private static AccountRepository repositoryInstance = AccountRepository.GetInstance();
