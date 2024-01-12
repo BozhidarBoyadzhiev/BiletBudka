@@ -191,9 +191,14 @@ namespace TransportProject.PL.Controllers
                     case ConsoleKey.Backspace:
                         Console.Clear();
 
-                        if (account[selectedIndex].UserLevel != "user")
+                        if (LogInMenu.userType == "admin" && (account[selectedIndex].UserLevel == "admin" || account[selectedIndex].UserLevel == "superadmin"))
                         {
-                            BrowseUsers(account, "You cannot delete another admin's account.\nPress any button to go back.");
+                            BrowseUsers(account, "You cannot delete another admin's account.");
+                        }
+
+                        if (LogInMenu.userType == "superadmin" && account[selectedIndex].UserLevel == "superadmin")
+                        {
+                            BrowseUsers(account, "You cannot delete another super admin's account.");
                         }
 
                         Console.Write("Are you sure you want to delete this account? \nIf you want to delete this account press 'd' \nIf you want to reinstate an account press 'r' \nIf you want to cancel the deletion press any button\n");
@@ -217,16 +222,25 @@ namespace TransportProject.PL.Controllers
                         break;
                     case ConsoleKey.Enter:
                         Console.Clear();
-                        if (LogInMenu.userType == "admin" && account[selectedIndex].UserLevel == "admin")
+                        if (LogInMenu.userType == "admin" && (account[selectedIndex].UserLevel == "admin" || account[selectedIndex].UserLevel == "superadmin"))
                         {
                             scroll = 0;
                             BrowseUsers(account, "You cannot update another admin's account.");
                         }
 
+                        if (LogInMenu.userType == "superadmin" && account[selectedIndex].UserLevel == "superadmin")
+                        {
+                            BrowseUsers(account, "You cannot update another super admin's account.");
+                        }
+
+                        Console.WriteLine("Leave empty if you want to have the same username");
                         string username = GetUserInput("Please enter the new username: ");
 
                         if (username == null)
                             return; // If Escaped, return to the main menu
+
+                        if (username == "")
+                            username = account[selectedIndex].UserName;
 
                         else if (UniqueUsername(username))
                         {
@@ -240,7 +254,7 @@ namespace TransportProject.PL.Controllers
                             string password = GetUserInput("Please enter the new password: ", isPassword: true);
 
                             if (password == null)
-                                password = account[selectedIndex].Password;
+                                return;
 
                             account[selectedIndex].Password = password;
 
@@ -249,7 +263,7 @@ namespace TransportProject.PL.Controllers
                             if (userlevel == null)
                                 return; // If Escaped, return to the main menu
 
-                            if (userlevel != "user" || userlevel != "admin")
+                            if (userlevel != "user" && userlevel != "admin")
                             {
                                 scroll = 0;
                                 BrowseUsers(account, "You can change the user only to user or admin!");
@@ -258,17 +272,16 @@ namespace TransportProject.PL.Controllers
                             account[selectedIndex].UserLevel = userlevel;
                         }
 
-                        if (IsEmpty(username, account[selectedIndex].Password) == true)
-                        {
-                            scroll = 0;
-                            BrowseUsers(account, "You cannot leave an input empty!");
-                        }
-
                         string confirm = GetUserInput("Enter your password to confirm or type \"cancel\": ", isPassword: true);
 
                         if (confirm == null)
                             return; // If Escaped, return to the main menu
 
+                        if (IsEmpty(account[selectedIndex].UserName, account[selectedIndex].Password) == true)
+                        {
+                            scroll = 0;
+                            BrowseUsers(account, "You cannot leave the password input empty!");
+                        }
                         else if (!CheckUnderThreeSymbols(username, account[selectedIndex].Password))
                         {
                             scroll = 0;
