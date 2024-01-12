@@ -37,6 +37,12 @@ namespace TransportProject.PL.Controllers
             serviceInstance.UpdateTicket(id, typeofvehicle, depPlace, arrivPlace, price, depTime, arrivDate, passed);
         }
 
+        // Add ticket information
+        public void CreateTicket(string typeOfVehicle, string depPlace, string arrivPlace, double price, SqlDateTime depTime, SqlDateTime arrivDate, bool passed = false)
+        {
+            serviceInstance.CreateTicket(typeOfVehicle, depPlace, arrivPlace, price, depTime, arrivDate, passed);
+        }
+
         // Delete a ticket
         public void DeleteTicket(int id)
         {

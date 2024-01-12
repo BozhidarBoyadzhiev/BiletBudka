@@ -1,6 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using TransportProject.BLL.Services;
+﻿using System.Data.SqlTypes;
 using TransportProject.DAL.Models;
 using TransportProject.PL.Views;
 
@@ -35,7 +33,7 @@ namespace TransportProject.PL.Controllers
         }
 
         // Browse through and manage tickets
-        public void BrowseTickets(List<Ticket> tickets, string message = "To update ticket's information press \"Enter\"\nTo delete user press \"Backspace\" \nPress \"Escape\" to go back")
+        public void BrowseTickets(List<Ticket> tickets, string message = "To update ticket's information press \"Enter\"\nTo add ticket press \"A\"\nTo delete ticket press \"Backspace\" \nPress \"Escape\" to go back")
         {
             AccountController acInstance = AccountController.GetInstance();
 
@@ -56,6 +54,9 @@ namespace TransportProject.PL.Controllers
                     case ConsoleKey.DownArrow:
                         selectedIndex = Math.Min(tickets.Count - 1, selectedIndex + 1);
                         scroll += 8;
+                        break;
+                    case ConsoleKey.A:
+                        AddTicket(tickets);
                         break;
                     case ConsoleKey.Backspace:
                         Console.Clear();
@@ -95,7 +96,7 @@ namespace TransportProject.PL.Controllers
         }
 
         // Display ticket information
-        private void DisplayTickets(int selectedIdx, List<Ticket> tickets, string message = "To update ticket's information press \"Enter\"\nTo delete user press \"Backspace\" \nPress \"Escape\" to go back")
+        private void DisplayTickets(int selectedIdx, List<Ticket> tickets, string message = "To update ticket's information press \"Enter\"\nTo add ticket press \"A\"\nTo delete ticket press \"Backspace\" \nPress \"Escape\" to go back")
         {
             Console.WriteLine(message);
 
@@ -119,6 +120,9 @@ namespace TransportProject.PL.Controllers
                 DisplayTicketInfo(tickets[i]);
                 Console.ForegroundColor = ConsoleColor.White;
             }
+
+            if (scroll < 0)
+                scroll = 0;
 
             Console.SetCursorPosition(0, scroll);
         }
@@ -169,6 +173,73 @@ namespace TransportProject.PL.Controllers
             else
             {
                 BrowseTickets(tickets, "Wrong password or you canceled the update process.");
+            }
+        }
+
+        // Add ticket information
+        private void AddTicket(List<Ticket> tickets)
+        {
+            Console.Clear();
+            string typeofvehicle = accountController.GetUserInput("Please enter the new type of transport: ");
+
+            if (typeofvehicle == null)
+                return; // If Escaped, return to the main menu
+
+            string depPlace = accountController.GetUserInput("Please enter the new departure place: ");
+
+            if (depPlace == null)
+                return; // If Escaped, return to the main menu
+
+            string arrivPlace = accountController.GetUserInput("Please enter the new arrival place: ");
+
+            if (arrivPlace == null)
+                return; // If Escaped, return to the main menu
+
+            double price = Convert.ToDouble(accountController.GetUserInput("Please enter the new price: "));
+
+            if (price == null)
+                return; // If Escaped, return to the main menu
+
+            SqlDateTime depTime = SqlDateTime.MinValue; // Assign default value
+            SqlDateTime arrivTime = SqlDateTime.MinValue; // Assign default value
+
+            string depTimeString = accountController.GetUserInput("Please enter the new departure time (yyyy-MM-dd HH:mm:ss): ");
+            if (DateTime.TryParse(depTimeString, out DateTime depTimeValue))
+            {
+                depTime = new SqlDateTime(depTimeValue);
+            }
+            else
+            {
+                BrowseTickets(tickets, "Wrong format. Please follow how to type it, from the given example!");
+            }
+
+            string arrivTimeString = accountController.GetUserInput("Please enter the new arrival time (yyyy-MM-dd HH:mm:ss): ");
+            if (DateTime.TryParse(arrivTimeString, out DateTime arrivTimeValue))
+            {
+                arrivTime = new SqlDateTime(arrivTimeValue);
+            }
+            else
+            {
+                BrowseTickets(tickets, "Wrong format. Please follow how to type it, from the given example!");
+            }
+
+            if (accountController.IsEmpty(typeofvehicle, depPlace) && accountController.IsEmpty(arrivPlace, price.ToString()) && accountController.IsEmpty(depTimeString, arrivTimeString))
+                BrowseTickets(tickets, "All inputs are required");
+
+            string confirm = accountController.GetUserInput("Enter your password to confirm or type \"cancel\": ", isPassword: true);
+
+            if (confirm == null)
+                return; // If Escaped, return to the main menu
+
+            if (confirm != "cancel" && accountController.VerifyPassword(LogInMenu.userName, confirm))
+            {
+                aLogInstance.CreateActivity(LogInMenu.userId, "Admin has added a ticket");
+                serviceController.CreateTicket(typeofvehicle, depPlace, arrivPlace, price, depTime, arrivTime);
+                BrowseTickets(tickets);
+            }
+            else
+            {
+                BrowseTickets(tickets, "Wrong password or you canceled the adding process.");
             }
         }
 

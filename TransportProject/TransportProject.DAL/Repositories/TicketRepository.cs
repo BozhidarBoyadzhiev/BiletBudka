@@ -1,14 +1,20 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Data;
-using System.Data.SqlTypes;
+﻿using System.Data.SqlTypes;
 using Microsoft.Data.SqlClient;
 using TransportProject.SqlConnection.Data;
 using TransportProject.DAL.Models;
 
 namespace TransportProject.DAL.Repositories
 {
-    public class TicketRepository
+    public interface ITicketRepository
+    {
+        List<Ticket> GetAllTickets();
+        List<Ticket> GetTicketById(int id);
+        void AddTicket(string typeofvehicle, string depPlace, string arrivPlace, double price, SqlDateTime depTime, SqlDateTime arrivDate, bool passed = false);
+        void UpdateTicket(int id, string typeofvehicle, string depPlace, string arrivPlace, double price, SqlDateTime depTime, SqlDateTime arrivDate, bool passed = false);
+        void DeleteTicket(int id);
+    }
+
+    public class TicketRepository : ITicketRepository
     {
         private static TicketRepository instance = null;
 
@@ -23,22 +29,6 @@ namespace TransportProject.DAL.Repositories
         }
 
         private TicketRepository() { }
-
-        public Ticket MapToTicket(SqlDataReader reader)
-        {
-            Ticket ticket = new Ticket();
-
-            ticket.Id = reader.GetInt32(0);
-            ticket.TypeOfVehicle = reader.GetString(1);
-            ticket.DeparturePlace = reader.GetString(2);
-            ticket.ArrivalPlace = reader.GetString(3);
-            ticket.TicketPrice = reader.GetDouble(4);
-            ticket.DepartureDate = reader.GetSqlDateTime(5);
-            ticket.ArrivalDate = reader.GetSqlDateTime(6);
-            ticket.Passed = reader.GetBoolean(7);
-
-            return ticket;
-        }
 
         public List<Ticket> GetAllTickets()
         {
@@ -96,7 +86,7 @@ namespace TransportProject.DAL.Repositories
                 $"([TypeOfVehicle],[DeparturePlace],[ArrivalPlace],[TicketPrice],[DepartureDate],[ArrivalDate],[Passed]) " +
                 $"VALUES(@TypeOfVehicle,@DeparturePlace,@ArrivalPlace,@TicketPrice,@DepartureDate,@ArrivalDate,@Passed)";
 
-            Microsoft.Data.SqlClient.SqlCommand command = new Microsoft.Data.SqlClient.SqlCommand(commandString, connection);
+            SqlCommand command = new SqlCommand(commandString, connection);
 
             command.Parameters.AddWithValue("@TypeOfVehicle", typeofvehicle);
             command.Parameters.AddWithValue("@DeparturePlace", depPlace);
@@ -126,7 +116,7 @@ namespace TransportProject.DAL.Repositories
 
             connection.Open();
 
-            Microsoft.Data.SqlClient.SqlCommand command = new Microsoft.Data.SqlClient.SqlCommand(commandString, connection);
+            SqlCommand command = new SqlCommand(commandString, connection);
 
             command.Parameters.AddWithValue("@TypeOfVehicle", typeofvehicle);
             command.Parameters.AddWithValue("@DeparturePlace", depPlace);
@@ -153,7 +143,7 @@ namespace TransportProject.DAL.Repositories
 
             connection.Open();
 
-            Microsoft.Data.SqlClient.SqlCommand command = new Microsoft.Data.SqlClient.SqlCommand(commandString, connection);
+            SqlCommand command = new SqlCommand(commandString, connection);
 
             command.Parameters.AddWithValue("@Passed", 1);
             command.Parameters.AddWithValue("@TicketId", id);
@@ -161,6 +151,22 @@ namespace TransportProject.DAL.Repositories
             command.ExecuteNonQuery();
 
             connection.Close();
+        }
+
+        private Ticket MapToTicket(SqlDataReader reader)
+        {
+            Ticket ticket = new Ticket();
+
+            ticket.Id = reader.GetInt32(0);
+            ticket.TypeOfVehicle = reader.GetString(1);
+            ticket.DeparturePlace = reader.GetString(2);
+            ticket.ArrivalPlace = reader.GetString(3);
+            ticket.TicketPrice = reader.GetDouble(4);
+            ticket.DepartureDate = reader.GetSqlDateTime(5);
+            ticket.ArrivalDate = reader.GetSqlDateTime(6);
+            ticket.Passed = reader.GetBoolean(7);
+
+            return ticket;
         }
     }
 }

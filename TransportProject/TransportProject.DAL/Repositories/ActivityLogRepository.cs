@@ -5,7 +5,13 @@ using TransportProject.DAL.Models;
 
 namespace TransportProject.DAL.Repositories
 {
-    public class ActivityLogRepository
+    public interface IActivityLogRepository
+    {
+        List<ActivityLog> GetActivityLog();
+        void AddActivity(int userId, string activity, SqlDateTime timestamp);
+    }
+
+    public class ActivityLogRepository : IActivityLogRepository
     {
         private static ActivityLogRepository instance = null;
 

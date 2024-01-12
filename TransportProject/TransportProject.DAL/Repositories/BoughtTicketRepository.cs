@@ -4,7 +4,15 @@ using TransportProject.DAL.Models;
 
 namespace TransportProject.DAL.Repositories
 {
-    public class BoughtTicketRepository
+    public interface IBoughtTicketRepository
+    {
+        List<BoughtTicket> GetAllTicketsByUserId(int userId);
+        void AddTicket(int userId, int ticketId);
+        void DeleteTicket(int userId, int ticketId);
+        void DeleteAllTicketsByTicketId(int ticketId);
+    }
+
+    public class BoughtTicketRepository : IBoughtTicketRepository
     {
         private static BoughtTicketRepository instance = null;
 
@@ -20,20 +28,6 @@ namespace TransportProject.DAL.Repositories
 
         private BoughtTicketRepository() { }
 
-        // Map SqlDataReader to BoughtTicket object
-        public BoughtTicket MapToBoughtTicket(SqlDataReader reader)
-        {
-            BoughtTicket ticket = new BoughtTicket
-            {
-                UserId = reader.GetInt32(0),
-                TicketId = reader.GetInt32(1),
-                Passed = reader.GetBoolean(2)
-            };
-
-            return ticket;
-        }
-
-        // Retrieve all tickets by user ID
         public List<BoughtTicket> GetAllTicketsByUserId(int userId)
         {
             List<BoughtTicket> tickets = new List<BoughtTicket>();
@@ -57,7 +51,6 @@ namespace TransportProject.DAL.Repositories
             return tickets;
         }
 
-        // Add a new ticket
         public void AddTicket(int userId, int ticketId)
         {
             Microsoft.Data.SqlClient.SqlConnection connection = DBConnection.GetInstance();
@@ -68,7 +61,7 @@ namespace TransportProject.DAL.Repositories
                 "([UserId],[TicketId]) " +
                 "VALUES(@UserId,@TicketId)";
 
-            Microsoft.Data.SqlClient.SqlCommand command = new Microsoft.Data.SqlClient.SqlCommand(commandString, connection);
+            SqlCommand command = new SqlCommand(commandString, connection);
 
             command.Parameters.AddWithValue("@UserId", userId);
             command.Parameters.AddWithValue("@TicketId", ticketId);
@@ -78,7 +71,6 @@ namespace TransportProject.DAL.Repositories
             connection.Close();
         }
 
-        // Mark a ticket as passed
         public void DeleteTicket(int userId, int ticketId)
         {
             Microsoft.Data.SqlClient.SqlConnection connection = DBConnection.GetInstance();
@@ -89,7 +81,7 @@ namespace TransportProject.DAL.Repositories
 
             connection.Open();
 
-            Microsoft.Data.SqlClient.SqlCommand command = new Microsoft.Data.SqlClient.SqlCommand(commandString, connection);
+            SqlCommand command = new SqlCommand(commandString, connection);
 
             command.Parameters.AddWithValue("@Passed", 1);
             command.Parameters.AddWithValue("@UserId", userId);
@@ -100,7 +92,6 @@ namespace TransportProject.DAL.Repositories
             connection.Close();
         }
 
-        // Mark all tickets with a specific ID as passed
         public void DeleteAllTicketsByTicketId(int ticketId)
         {
             Microsoft.Data.SqlClient.SqlConnection connection = DBConnection.GetInstance();
@@ -111,7 +102,7 @@ namespace TransportProject.DAL.Repositories
 
             connection.Open();
 
-            Microsoft.Data.SqlClient.SqlCommand command = new Microsoft.Data.SqlClient.SqlCommand(commandString, connection);
+            SqlCommand command = new SqlCommand(commandString, connection);
 
             command.Parameters.AddWithValue("@Passed", 1);
             command.Parameters.AddWithValue("@TicketId", ticketId);
@@ -119,6 +110,18 @@ namespace TransportProject.DAL.Repositories
             command.ExecuteNonQuery();
 
             connection.Close();
+        }
+
+        private BoughtTicket MapToBoughtTicket(SqlDataReader reader)
+        {
+            BoughtTicket ticket = new BoughtTicket
+            {
+                UserId = reader.GetInt32(0),
+                TicketId = reader.GetInt32(1),
+                Passed = reader.GetBoolean(2)
+            };
+
+            return ticket;
         }
     }
 }

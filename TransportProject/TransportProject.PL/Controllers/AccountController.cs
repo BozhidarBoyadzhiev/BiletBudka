@@ -256,6 +256,9 @@ namespace TransportProject.PL.Controllers
                             if (password == null)
                                 return;
 
+                            if (password == "")
+                                password = account[selectedIndex].Password;
+
                             account[selectedIndex].Password = password;
 
                             string userlevel = GetUserInput("Please enter \"user\" or \"admin\": ");

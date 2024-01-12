@@ -4,7 +4,17 @@ using TransportProject.DAL.Models;
 
 namespace TransportProject.DAL.Repositories
 {
-    public class AccountRepository
+    public interface IAccountRepository
+    {
+        List<Account> GetAccounts();
+        List<Account> GetAccountByName(string username);
+        void AddAccount(string username, string password);
+        void UpdateAccount(int id, string username, string password, string userlevel = "user", bool deleted = false);
+        void DeleteAccount(string username);
+        void ReinstateAccount(string username);
+    }
+
+    public class AccountRepository : IAccountRepository
     {
         private static AccountRepository instance = null;
 
