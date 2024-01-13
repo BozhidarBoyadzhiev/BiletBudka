@@ -11,6 +11,10 @@
 <p>The system allows users to browse available tickets, purchase them, and manage their account information. The TicketController handles operations related to tickets, such as creating, updating, and deleting tickets. Users can log in, view their purchased tickets, and browse available tickets. The application also tracks user activities through the ActivityLogController.</p>
 <p>Designed to offer a user-friendly interface, the console-based application provides clear menus and options. The project utilizes the Singleton pattern for controllers, ensuring a single instance is responsible for handling specific functionalities throughout the application.</p>
 
+## Documentation
+
+- [Doxygen doc](https://65a2dfbd85c506f23c36d7a0--magnificent-beignet-dee107.netlify.app/)
+
 ## 🗂️ Used technologies
 
 ### Used technologies for the console application and database communnication
@@ -23,9 +27,9 @@
     <a href="https://github.com/"><img src="https://img.icons8.com/nolan/344/github.png" alt="GitHub logo" width=48px /></a>
 </p>
 
-## 📥 Installing
+## 📥 How to download
 
-To install my project on your machine you need to download from the [release](https://github.com/codingburgas/2324-technologies-11-transport-assignment-BozhidarBoyadzhiev/releases/tag/1.0). Or you can clone it and compile it by yourself <I>In the CMD</I> :
+To download my project on your machine you need to download from the [release](https://github.com/codingburgas/2324-technologies-11-transport-assignment-BozhidarBoyadzhiev/releases/tag/1.0). Or you can clone it and compile it by yourself <I>In the CMD</I> :
 
 ```
 git clone https://github.com/codingburgas/2324-technologies-11-transport-assignment-BozhidarBoyadzhiev.git
