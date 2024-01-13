@@ -3,12 +3,6 @@ C:\Users\bojko.DESKTOP-IFL6KMK\Documents\2324-technologies-11-transport-assignme
 C:\Users\bojko.DESKTOP-IFL6KMK\Documents\2324-technologies-11-transport-assignment-BozhidarBoyadzhiev\TransportProject\TransportProject.PL\obj\Debug\net6.0\TransportProject.PL.AssemblyInfo.cs
 C:\Users\bojko.DESKTOP-IFL6KMK\Documents\2324-technologies-11-transport-assignment-BozhidarBoyadzhiev\TransportProject\TransportProject.PL\obj\Debug\net6.0\TransportProject.PL.csproj.CoreCompileInputs.cache
 C:\Users\bojko.DESKTOP-IFL6KMK\Documents\2324-technologies-11-transport-assignment-BozhidarBoyadzhiev\TransportProject\TransportProject.PL\obj\Debug\net6.0\TransportProject.PL.csproj.AssemblyReference.cache
-C:\Users\bojko.DESKTOP-IFL6KMK\Documents\2324-technologies-11-transport-assignment-BozhidarBoyadzhiev\TransportProject\TransportProject.PL\bin\Debug\net6.0\TransportProject.BLL.deps.json
-C:\Users\bojko.DESKTOP-IFL6KMK\Documents\2324-technologies-11-transport-assignment-BozhidarBoyadzhiev\TransportProject\TransportProject.PL\bin\Debug\net6.0\TransportProject.BLL.runtimeconfig.json
-C:\Users\bojko.DESKTOP-IFL6KMK\Documents\2324-technologies-11-transport-assignment-BozhidarBoyadzhiev\TransportProject\TransportProject.PL\bin\Debug\net6.0\TransportProject.DAL.deps.json
-C:\Users\bojko.DESKTOP-IFL6KMK\Documents\2324-technologies-11-transport-assignment-BozhidarBoyadzhiev\TransportProject\TransportProject.PL\bin\Debug\net6.0\TransportProject.DAL.runtimeconfig.json
-C:\Users\bojko.DESKTOP-IFL6KMK\Documents\2324-technologies-11-transport-assignment-BozhidarBoyadzhiev\TransportProject\TransportProject.PL\bin\Debug\net6.0\TransportProject.DAL.exe
-C:\Users\bojko.DESKTOP-IFL6KMK\Documents\2324-technologies-11-transport-assignment-BozhidarBoyadzhiev\TransportProject\TransportProject.PL\bin\Debug\net6.0\TransportProject.BLL.exe
 C:\Users\bojko.DESKTOP-IFL6KMK\Documents\2324-technologies-11-transport-assignment-BozhidarBoyadzhiev\TransportProject\TransportProject.PL\bin\Debug\net6.0\TransportProject.PL.exe
 C:\Users\bojko.DESKTOP-IFL6KMK\Documents\2324-technologies-11-transport-assignment-BozhidarBoyadzhiev\TransportProject\TransportProject.PL\bin\Debug\net6.0\TransportProject.PL.deps.json
 C:\Users\bojko.DESKTOP-IFL6KMK\Documents\2324-technologies-11-transport-assignment-BozhidarBoyadzhiev\TransportProject\TransportProject.PL\bin\Debug\net6.0\TransportProject.PL.runtimeconfig.json

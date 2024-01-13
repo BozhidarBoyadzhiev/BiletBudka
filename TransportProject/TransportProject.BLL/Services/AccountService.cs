@@ -120,9 +120,5 @@ namespace TransportProject.BLL.Services
 
             return false;
         }
-
-        static void Main(string[] args)
-        {
-        }
     }
 }
