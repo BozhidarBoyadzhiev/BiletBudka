@@ -168,6 +168,8 @@ namespace TransportProject.PL.Controllers
         // Browse and manage users (update or delete)
         public void BrowseUsers(List<Account> account, string message = "To update user's information press \"Enter\"\nTo delete user press \"Backspace\"\nIf you want to reinstate an account press 'r'  \nPress \"Escape\" to go back")
         {
+            scroll = 0;
+            selectedIndex = 0;
             AccountController acInstance = AccountController.GetInstance();
 
             ConsoleKey key;
@@ -343,6 +345,8 @@ namespace TransportProject.PL.Controllers
 
             if (scroll < 0)
                 scroll = 0;
+            else if (scroll > visibleTicketCount * 7)
+                scroll = visibleTicketCount * 7;
 
             Console.SetCursorPosition(0, scroll);
         }

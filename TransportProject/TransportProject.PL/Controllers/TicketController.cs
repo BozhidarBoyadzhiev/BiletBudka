@@ -77,17 +77,14 @@ namespace TransportProject.PL.Controllers
 
                 if (!tickets[i].Passed)
                     DisplayTicketInfo(tickets[i]);
+
+                Console.ForegroundColor = ConsoleColor.White;
             }
 
-            // Adjust scroll position
-            if (scroll <= 0)
+            if (scroll < 0)
                 scroll = 0;
-
-            if (scroll == 40)
-                scroll -= 4;
-
-            if (scroll >= 72)
-                scroll = 56;
+            else if (scroll > visibleTicketCount * 7)
+                scroll = visibleTicketCount * 7;
 
             Console.SetCursorPosition(0, scroll);
         }
@@ -95,6 +92,8 @@ namespace TransportProject.PL.Controllers
         // Browse tickets with user interaction
         public void BrowseTickets(List<Ticket> tickets)
         {
+            scroll = 0;
+            selectedIndex = 0;
             AccountController acInstance = AccountController.GetInstance();
 
             ConsoleKey key;

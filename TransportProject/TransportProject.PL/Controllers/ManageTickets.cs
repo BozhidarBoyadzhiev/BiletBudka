@@ -35,6 +35,8 @@ namespace TransportProject.PL.Controllers
         // Browse through and manage tickets
         public void BrowseTickets(List<Ticket> tickets, string message = "To update ticket's information press \"Enter\"\nTo add ticket press \"A\"\nTo delete ticket press \"Backspace\" \nPress \"Escape\" to go back")
         {
+            scroll = 0;
+            selectedIndex = 0;
             AccountController acInstance = AccountController.GetInstance();
 
             ConsoleKey key;
@@ -123,6 +125,8 @@ namespace TransportProject.PL.Controllers
 
             if (scroll < 0)
                 scroll = 0;
+            else if (scroll > visibleTicketCount * 7)
+                scroll = visibleTicketCount * 7;
 
             Console.SetCursorPosition(0, scroll);
         }

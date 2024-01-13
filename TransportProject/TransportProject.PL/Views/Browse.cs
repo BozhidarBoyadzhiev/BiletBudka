@@ -17,8 +17,20 @@ namespace TransportProject.PL.Views
             // Get all tickets from the TicketController
             List<Ticket> tickets = tcInstance.GetAllTickets();
 
+            // Store all not passed tickets into a list
+            List<Ticket> notPassedTickets = new List<Ticket>();
+
+            foreach (Ticket ticket in tickets)
+            {
+                if (!ticket.Passed)
+                {
+                    // Add the ticket to the notPassedTickets list
+                    notPassedTickets.Add(ticket);
+                }
+            }
+
             // Call the BrowseTickets method to display the tickets
-            tcInstance.BrowseTickets(tickets);
+            tcInstance.BrowseTickets(notPassedTickets);
         }
     }
 }

@@ -1,0 +1,15 @@
+C:\Users\bojko.DESKTOP-IFL6KMK\Documents\2324-technologies-11-transport-assignment-BozhidarBoyadzhiev\TransportProject\TransportProject.BLL\bin\Release\net6.0\TransportProject.BLL.deps.json
+C:\Users\bojko.DESKTOP-IFL6KMK\Documents\2324-technologies-11-transport-assignment-BozhidarBoyadzhiev\TransportProject\TransportProject.BLL\bin\Release\net6.0\TransportProject.BLL.dll
+C:\Users\bojko.DESKTOP-IFL6KMK\Documents\2324-technologies-11-transport-assignment-BozhidarBoyadzhiev\TransportProject\TransportProject.BLL\bin\Release\net6.0\ref\TransportProject.BLL.dll
+C:\Users\bojko.DESKTOP-IFL6KMK\Documents\2324-technologies-11-transport-assignment-BozhidarBoyadzhiev\TransportProject\TransportProject.BLL\bin\Release\net6.0\TransportProject.BLL.pdb
+C:\Users\bojko.DESKTOP-IFL6KMK\Documents\2324-technologies-11-transport-assignment-BozhidarBoyadzhiev\TransportProject\TransportProject.BLL\bin\Release\net6.0\TransportProject.DAL.dll
+C:\Users\bojko.DESKTOP-IFL6KMK\Documents\2324-technologies-11-transport-assignment-BozhidarBoyadzhiev\TransportProject\TransportProject.BLL\bin\Release\net6.0\TransportProject.DAL.pdb
+C:\Users\bojko.DESKTOP-IFL6KMK\Documents\2324-technologies-11-transport-assignment-BozhidarBoyadzhiev\TransportProject\TransportProject.BLL\obj\Release\net6.0\TransportProject.BLL.csproj.AssemblyReference.cache
+C:\Users\bojko.DESKTOP-IFL6KMK\Documents\2324-technologies-11-transport-assignment-BozhidarBoyadzhiev\TransportProject\TransportProject.BLL\obj\Release\net6.0\TransportProject.BLL.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\bojko.DESKTOP-IFL6KMK\Documents\2324-technologies-11-transport-assignment-BozhidarBoyadzhiev\TransportProject\TransportProject.BLL\obj\Release\net6.0\TransportProject.BLL.AssemblyInfoInputs.cache
+C:\Users\bojko.DESKTOP-IFL6KMK\Documents\2324-technologies-11-transport-assignment-BozhidarBoyadzhiev\TransportProject\TransportProject.BLL\obj\Release\net6.0\TransportProject.BLL.AssemblyInfo.cs
+C:\Users\bojko.DESKTOP-IFL6KMK\Documents\2324-technologies-11-transport-assignment-BozhidarBoyadzhiev\TransportProject\TransportProject.BLL\obj\Release\net6.0\TransportProject.BLL.csproj.CoreCompileInputs.cache
+C:\Users\bojko.DESKTOP-IFL6KMK\Documents\2324-technologies-11-transport-assignment-BozhidarBoyadzhiev\TransportProject\TransportProject.BLL\obj\Release\net6.0\TransportProject.BLL.csproj.CopyComplete
+C:\Users\bojko.DESKTOP-IFL6KMK\Documents\2324-technologies-11-transport-assignment-BozhidarBoyadzhiev\TransportProject\TransportProject.BLL\obj\Release\net6.0\TransportProject.BLL.dll
+C:\Users\bojko.DESKTOP-IFL6KMK\Documents\2324-technologies-11-transport-assignment-BozhidarBoyadzhiev\TransportProject\TransportProject.BLL\obj\Release\net6.0\ref\TransportProject.BLL.dll
+C:\Users\bojko.DESKTOP-IFL6KMK\Documents\2324-technologies-11-transport-assignment-BozhidarBoyadzhiev\TransportProject\TransportProject.BLL\obj\Release\net6.0\TransportProject.BLL.pdb

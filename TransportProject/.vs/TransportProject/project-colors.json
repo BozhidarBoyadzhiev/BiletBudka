@@ -25,7 +25,12 @@
       "ProjectGuid": "9493b216-296b-485c-99bc-29b60cdf4af8",
       "DisplayName": "ConsoleApp1",
       "ColorIndex": 3
+    },
+    "6371be07-e326-4f53-b90a-ab285d828752": {
+      "ProjectGuid": "6371be07-e326-4f53-b90a-ab285d828752",
+      "DisplayName": "NUnitTests",
+      "ColorIndex": 4
     }
   },
-  "NextColorIndex": 4
+  "NextColorIndex": 5
 }
