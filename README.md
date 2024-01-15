@@ -25,6 +25,7 @@
     <a href="https://learn.microsoft.com/en-us/dotnet/csharp/"><img src="https://seeklogo.com/images/C/c-sharp-c-logo-02F17714BA-seeklogo.com.png" alt="C# logo" width=48px /></a>
     <a href="https://azure.com/"><img src="https://swimburger.net/media/ppnn3pcl/azure.png" alt="Azure logo" width=48px /></a>
     <a href="https://github.com/"><img src="https://img.icons8.com/nolan/344/github.png" alt="GitHub logo" width=48px /></a>
+    <a href="https://www.doxygen.nl/"><img src="https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/i/6ac1857f-f453-48fa-b3b9-4033de693b17/dbd0jys-fde5ad33-8c95-4dea-83fc-56c72aea2eb1.png" alt="Doxygen logo" width=48px /></a>
 </p>
 
 ## 📥 How to download
