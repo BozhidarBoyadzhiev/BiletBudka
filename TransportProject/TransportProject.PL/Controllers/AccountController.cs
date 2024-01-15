@@ -248,6 +248,7 @@ namespace TransportProject.PL.Controllers
         private void UpdateUserInfo(List<Account> accounts)
         {
             Console.Clear();
+            Console.WriteLine("Leave empty if you want to have the same username");
             string username = GetUserInput("Please enter the new username: ");
 
             if (username == null)

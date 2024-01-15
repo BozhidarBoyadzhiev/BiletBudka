@@ -31,7 +31,7 @@ namespace TransportProject.DAL.Repositories
             List<Ticket> tickets = new List<Ticket>();
 
             // SQL query to select all tickets from the Tickets table
-            string commandString = $"SELECT * FROM Tickets";
+            string commandString = $"SELECT * FROM Tickets ORDER BY TicketId DESC";
 
             using (Microsoft.Data.SqlClient.SqlConnection connection = DBConnection.GetInstance())
             {

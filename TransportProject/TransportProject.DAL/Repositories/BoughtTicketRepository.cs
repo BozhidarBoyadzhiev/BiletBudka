@@ -30,7 +30,7 @@ namespace TransportProject.DAL.Repositories
             List<BoughtTicket> tickets = new List<BoughtTicket>();
 
             // SQL query to select all reserved tickets for a specific user
-            string commandString = $"SELECT * FROM ReservedTickets WHERE UserId = {userId}";
+            string commandString = $"SELECT * FROM ReservedTickets WHERE UserId = {userId} ORDER BY TicketId DESC";
 
             using (Microsoft.Data.SqlClient.SqlConnection connection = DBConnection.GetInstance())
             {

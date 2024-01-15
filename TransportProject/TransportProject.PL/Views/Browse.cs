@@ -24,8 +24,16 @@ namespace TransportProject.PL.Views
             {
                 if (!ticket.Passed)
                 {
-                    // Add the ticket to the notPassedTickets list
-                    notPassedTickets.Add(ticket);
+                    if (DateTime.Today > (DateTime)ticket.DepartureDate)
+                    {
+                        // Delete the ticket which is not validate to the current date
+                        tcInstance.DeleteTicket(ticket.Id);
+                    }
+                    else
+                    {
+                        // Add the ticket to the notPassedTickets list
+                        notPassedTickets.Add(ticket);
+                    }
                 }
             }
 
